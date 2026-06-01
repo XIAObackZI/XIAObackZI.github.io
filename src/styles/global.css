@@ -92,7 +92,7 @@ h4 {
 h1 {
   font-size: var(--step-4);
   letter-spacing: 0;
-  max-width: 12ch;
+  max-width: var(--measure);
 }
 
 h2 {
