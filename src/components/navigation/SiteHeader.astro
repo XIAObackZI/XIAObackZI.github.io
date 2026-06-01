@@ -1,0 +1,119 @@
+---
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/tools/', label: 'Tools' },
+  { href: '/writing/', label: 'Writing' },
+  { href: '/notes/', label: 'Notes' },
+  { href: '/about/', label: 'About' }
+];
+
+const currentPath = Astro.url.pathname;
+
+function isCurrent(href: string) {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="site-header">
+  <a class="brand" href="/" aria-label="AAA home">
+    <span class="brand-mark" aria-hidden="true">AAA</span>
+    <span class="brand-text">Personal Blog</span>
+  </a>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    {
+      navItems.map((item) => (
+        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    align-items: center;
+    background: var(--color-canvas);
+    border-bottom: var(--border-width) solid var(--color-border);
+    display: flex;
+    gap: var(--space-lg);
+    justify-content: space-between;
+    min-height: 4.25rem;
+    padding: var(--space-sm) max(var(--space-lg), calc((100vw - var(--container)) / 2));
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+  }
+
+  .brand {
+    align-items: baseline;
+    display: inline-flex;
+    flex: 0 0 auto;
+    gap: var(--space-sm);
+    min-height: 2.75rem;
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .brand-text {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+  }
+
+  .site-nav {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    justify-content: flex-end;
+  }
+
+  .site-nav a {
+    border-radius: var(--radius-sm);
+    color: var(--color-ink-soft);
+    display: inline-flex;
+    font-size: var(--step--1);
+    font-weight: 700;
+    min-height: 2.75rem;
+    padding: 0.78rem var(--space-sm);
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .site-nav a:hover,
+  .site-nav a[aria-current="page"] {
+    background: var(--color-accent-soft);
+    color: var(--color-accent-ink);
+  }
+
+  @media (max-width: 48rem) {
+    .site-header {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      position: static;
+    }
+
+    .site-nav {
+      justify-content: flex-start;
+      width: 100%;
+    }
+  }
+</style>
