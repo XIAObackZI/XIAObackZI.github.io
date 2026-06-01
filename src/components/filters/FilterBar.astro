@@ -1,0 +1,116 @@
+---
+type FilterItem = {
+  label: string;
+  href?: string;
+  count?: number;
+  current?: boolean;
+};
+
+type Props = {
+  label: string;
+  items: Array<string | FilterItem>;
+};
+
+const { label, items } = Astro.props;
+
+const normalizedItems = items.map((item) =>
+  typeof item === 'string'
+    ? { label: item, href: `#${item}` }
+    : { ...item, href: item.href ?? `#${item.label}` }
+);
+---
+
+{
+  normalizedItems.length > 0 && (
+    <nav class="filter-bar" aria-label={label}>
+      <span class="filter-bar__label">{label}</span>
+      <ul class="filter-bar__list">
+        {normalizedItems.map((item) => (
+          <li>
+            <a
+              class="filter-bar__link"
+              href={item.href}
+              aria-current={item.current ? 'page' : undefined}
+            >
+              <span>{item.label}</span>
+              {typeof item.count === 'number' && (
+                <span class="filter-bar__count" aria-label={`${item.count} items`}>
+                  {item.count}
+                </span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<style>
+  .filter-bar {
+    align-items: center;
+    border-block: var(--border-width) solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+    margin-block: var(--space-xl);
+    padding-block: var(--space-sm);
+  }
+
+  .filter-bar__label {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 700;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .filter-bar__list {
+    display: flex;
+    flex: 1 1 18rem;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .filter-bar__link {
+    align-items: center;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-ink-soft);
+    display: inline-flex;
+    font-size: var(--step--1);
+    font-weight: 700;
+    gap: var(--space-xs);
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: var(--space-xs) var(--space-sm);
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .filter-bar__link:hover,
+  .filter-bar__link[aria-current="page"] {
+    background: var(--color-accent-soft);
+    border-color: var(--color-border-strong);
+    color: var(--color-accent-ink);
+  }
+
+  .filter-bar__count {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    line-height: 1;
+  }
+
+  .filter-bar__link:hover .filter-bar__count,
+  .filter-bar__link[aria-current="page"] .filter-bar__count {
+    color: var(--color-accent-ink);
+  }
+</style>
