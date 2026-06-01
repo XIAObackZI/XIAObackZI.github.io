@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About - AAA" description="About AAA and this personal blog system.">
+  <section class="section about">
+    <p class="eyebrow">About</p>
+    <h1>AAA</h1>
+    <p class="page-lede">
+      A builder collecting projects, tools, and technical notes in one maintainable system.
+    </p>
+
+    <div class="about__grid">
+      <section>
+        <h2>What lives here</h2>
+        <p>Projects show shipped and experimental work. Tools document reusable workflows. Writing captures the reasoning behind the build.</p>
+      </section>
+      <section>
+        <h2>How it is maintained</h2>
+        <p>The repository uses content schemas, indexed docs, verification scripts, and garbage-collection reports to keep the site tidy.</p>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about__grid {
+    display: grid;
+    gap: var(--space-xl);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    margin-top: var(--space-2xl);
+  }
+
+  .about__grid section {
+    border-top: var(--border-width) solid var(--color-border);
+    padding-top: var(--space-lg);
+  }
+</style>

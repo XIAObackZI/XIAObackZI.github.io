@@ -1,0 +1,55 @@
+---
+import TagList from '../../components/content/TagList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getNotes } from '../../lib/content';
+import { formatDate } from '../../lib/dates';
+
+const notes = await getNotes();
+---
+
+<BaseLayout title="Notes - AAA" description="Knowledge-base notes from AAA.">
+  <section class="section">
+    <p class="eyebrow">Knowledge Base</p>
+    <h1>Notes</h1>
+    <p class="page-lede">Short research notes and evergreen fragments.</p>
+    <div class="note-list">
+      {
+        notes.map((note) => (
+          <article class="note-item" id={note.slug}>
+            <div>
+              <p class="eyebrow">{note.data.status} / {formatDate(note.data.createdAt)}</p>
+              <h2>{note.data.title}</h2>
+            </div>
+            <TagList tags={note.data.tags} label={`${note.data.title} tags`} compact />
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .note-list {
+    border-top: var(--border-width) solid var(--color-border);
+    display: grid;
+    margin-top: var(--space-xl);
+  }
+
+  .note-item {
+    border-bottom: var(--border-width) solid var(--color-border);
+    display: grid;
+    gap: var(--space-lg);
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.32fr);
+    padding: var(--space-lg) 0;
+  }
+
+  .note-item h2 {
+    font-size: var(--step-1);
+  }
+
+  @media (max-width: 44rem) {
+    .note-item {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

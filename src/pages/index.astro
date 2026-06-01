@@ -1,0 +1,116 @@
+---
+import ProjectCard from '../components/cards/ProjectCard.astro';
+import ToolCard from '../components/cards/ToolCard.astro';
+import WritingCard from '../components/cards/WritingCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getFeaturedProjects, getFeaturedTools, getPublishedWriting } from '../lib/content';
+
+const projects = await getFeaturedProjects();
+const tools = await getFeaturedTools();
+const writing = (await getPublishedWriting()).slice(0, 3);
+---
+
+<BaseLayout title="AAA - Personal Blog">
+  <section class="section hero">
+    <div class="hero__intro">
+      <p class="eyebrow">Portfolio / Tools / Notes</p>
+      <h1>Useful projects, practical tools, durable notes.</h1>
+    </div>
+    <p class="hero__copy">
+      A static-first personal system for showing work, documenting decisions, and keeping
+      knowledge searchable.
+    </p>
+  </section>
+
+  <section class="section section--split" aria-labelledby="featured-projects">
+    <div class="section__heading">
+      <p class="eyebrow">Selected Work</p>
+      <h2 id="featured-projects">Projects</h2>
+      <a href="/projects/">View all projects</a>
+    </div>
+    <div class="grid">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section class="section section--split" aria-labelledby="featured-tools">
+    <div class="section__heading">
+      <p class="eyebrow">Reusable Systems</p>
+      <h2 id="featured-tools">Tools</h2>
+      <a href="/tools/">View all tools</a>
+    </div>
+    <div class="grid">
+      {tools.map((tool) => <ToolCard tool={tool} />)}
+    </div>
+  </section>
+
+  <section class="section section--split" aria-labelledby="latest-writing">
+    <div class="section__heading">
+      <p class="eyebrow">Build Notes</p>
+      <h2 id="latest-writing">Writing</h2>
+      <a href="/writing/">Read all writing</a>
+    </div>
+    <div class="grid">
+      {writing.map((post) => <WritingCard post={post} />)}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    gap: var(--space-xl);
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.42fr);
+    padding-top: var(--space-4xl);
+  }
+
+  .hero h1 {
+    font-size: clamp(3.4rem, 10vw, 8rem);
+    line-height: 0.92;
+    max-width: 11ch;
+  }
+
+  .hero__copy {
+    align-self: end;
+    color: var(--color-ink-soft);
+    font-size: var(--step-1);
+    margin: 0;
+    max-width: 28rem;
+  }
+
+  .section--split {
+    display: grid;
+    gap: var(--space-xl);
+    grid-template-columns: minmax(12rem, 0.28fr) minmax(0, 1fr);
+  }
+
+  .section__heading {
+    align-self: start;
+    position: sticky;
+    top: 6rem;
+  }
+
+  .section__heading h2 {
+    margin-bottom: var(--space-md);
+  }
+
+  .section__heading a {
+    color: var(--color-accent-ink);
+    font-weight: 700;
+  }
+
+  @media (max-width: 56rem) {
+    .hero,
+    .section--split {
+      grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+      max-width: 12ch;
+    }
+
+    .section__heading {
+      position: static;
+    }
+  }
+</style>

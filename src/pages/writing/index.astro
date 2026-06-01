@@ -1,0 +1,18 @@
+---
+import WritingCard from '../../components/cards/WritingCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedWriting } from '../../lib/content';
+
+const writing = await getPublishedWriting();
+---
+
+<BaseLayout title="Writing - AAA" description="Writing and build notes from AAA.">
+  <section class="section">
+    <p class="eyebrow">Writing</p>
+    <h1>Writing</h1>
+    <p class="page-lede">Essays, build logs, tutorials, and technical notes.</p>
+    <div class="grid">
+      {writing.map((post) => <WritingCard post={post} />)}
+    </div>
+  </section>
+</BaseLayout>

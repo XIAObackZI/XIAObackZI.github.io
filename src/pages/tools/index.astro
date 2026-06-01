@@ -1,0 +1,24 @@
+---
+import ToolCard from '../../components/cards/ToolCard.astro';
+import FilterBar from '../../components/filters/FilterBar.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getTools } from '../../lib/content';
+
+const tools = await getTools();
+const purposes = [...new Set(tools.flatMap((tool) => tool.data.purpose))].map((purpose) => ({
+  label: purpose,
+  count: tools.filter((tool) => tool.data.purpose.includes(purpose)).length
+}));
+---
+
+<BaseLayout title="Tools - AAA" description="Tool catalog for AAA.">
+  <section class="section">
+    <p class="eyebrow">Tool Catalog</p>
+    <h1>Tools</h1>
+    <p class="page-lede">Utilities, workflows, and reusable systems with clear inputs and outputs.</p>
+    <FilterBar label="Purposes" items={purposes} />
+    <div class="grid">
+      {tools.map((tool) => <ToolCard tool={tool} />)}
+    </div>
+  </section>
+</BaseLayout>

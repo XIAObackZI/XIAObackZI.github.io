@@ -1,0 +1,24 @@
+---
+import ProjectCard from '../../components/cards/ProjectCard.astro';
+import FilterBar from '../../components/filters/FilterBar.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjects } from '../../lib/content';
+
+const projects = await getProjects();
+const types = [...new Set(projects.map((project) => project.data.type))].map((type) => ({
+  label: type,
+  count: projects.filter((project) => project.data.type === type).length
+}));
+---
+
+<BaseLayout title="Projects - AAA" description="Project catalog for AAA.">
+  <section class="section">
+    <p class="eyebrow">Project Catalog</p>
+    <h1>Projects</h1>
+    <p class="page-lede">Built systems, experiments, and active work with traceable context.</p>
+    <FilterBar label="Types" items={types} />
+    <div class="grid">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import TagList from '../../components/content/TagList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={`${project.data.title} - AAA`} description={project.data.summary}>
+  <article class="section detail">
+    <p class="eyebrow">{project.data.status} / {project.data.year}</p>
+    <h1>{project.data.title}</h1>
+    <p class="page-lede">{project.data.summary}</p>
+    <TagList tags={project.data.stack} label={`${project.data.title} stack`} />
+    <div class="prose detail__content">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .detail__content {
+    border-top: var(--border-width) solid var(--color-border);
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+  }
+</style>
