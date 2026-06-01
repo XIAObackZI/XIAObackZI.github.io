@@ -1,7 +1,7 @@
 # ADR-0001: Static-First Astro Architecture
 
 Date: 2026-06-01
-Status: Proposed
+Status: Accepted
 
 ## Context
 
