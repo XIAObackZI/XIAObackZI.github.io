@@ -1,4 +1,6 @@
 ---
+import { ClientRouter } from 'astro:transitions';
+import AmbientEffects from '../components/effects/AmbientEffects.astro';
 import SiteFooter from '../components/navigation/SiteFooter.astro';
 import SiteHeader from '../components/navigation/SiteHeader.astro';
 import '../styles/global.css';
@@ -29,10 +31,12 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta name="twitter:card" content="summary" />
+    <ClientRouter />
     <title>{title}</title>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
+    <AmbientEffects />
     <div class="page-shell">
       <SiteHeader />
       <main id="main-content" class="site-main" tabindex="-1">

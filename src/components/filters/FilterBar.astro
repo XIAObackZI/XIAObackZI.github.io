@@ -55,6 +55,7 @@ const normalizedItems = items.map((item) =>
     gap: var(--space-sm) var(--space-md);
     margin-block: var(--space-xl);
     padding-block: var(--space-sm);
+    position: relative;
   }
 
   .filter-bar__label {
@@ -92,7 +93,8 @@ const normalizedItems = items.map((item) =>
     transition:
       background-color var(--duration-fast) var(--ease-out),
       border-color var(--duration-fast) var(--ease-out),
-      color var(--duration-fast) var(--ease-out);
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
   }
 
   .filter-bar__link:hover,
@@ -100,6 +102,7 @@ const normalizedItems = items.map((item) =>
     background: var(--color-accent-soft);
     border-color: var(--color-border-strong);
     color: var(--color-accent-ink);
+    transform: translate3d(0, -1px, 0);
   }
 
   .filter-bar__count {
@@ -112,5 +115,16 @@ const normalizedItems = items.map((item) =>
   .filter-bar__link:hover .filter-bar__count,
   .filter-bar__link[aria-current="page"] .filter-bar__count {
     color: var(--color-accent-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .filter-bar__link {
+      transition: none;
+    }
+
+    .filter-bar__link:hover,
+    .filter-bar__link[aria-current="page"] {
+      transform: none;
+    }
   }
 </style>

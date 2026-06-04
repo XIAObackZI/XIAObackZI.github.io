@@ -5,7 +5,8 @@ const navItems = [
   { href: '/tools/', label: 'Tools' },
   { href: '/writing/', label: 'Writing' },
   { href: '/notes/', label: 'Notes' },
-  { href: '/about/', label: 'About' }
+  { href: '/about/', label: 'About' },
+  { href: 'https://github.com/XIAObackZI', label: 'GitHub', external: true }
 ];
 
 const currentPath = Astro.url.pathname;
@@ -25,7 +26,12 @@ function isCurrent(href: string) {
   <nav class="site-nav" aria-label="Primary navigation">
     {
       navItems.map((item) => (
-        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+        <a
+          href={item.href}
+          aria-current={!item.external && isCurrent(item.href) ? 'page' : undefined}
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'noreferrer' : undefined}
+        >
           {item.label}
         </a>
       ))
@@ -70,7 +76,7 @@ function isCurrent(href: string) {
     font-family: var(--font-mono);
     font-size: var(--step--1);
     font-weight: 700;
-    letter-spacing: var(--tracking-caps);
+    letter-spacing: 0;
     text-transform: uppercase;
   }
 
@@ -93,13 +99,15 @@ function isCurrent(href: string) {
     text-decoration: none;
     transition:
       background-color var(--duration-fast) var(--ease-out),
-      color var(--duration-fast) var(--ease-out);
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
   }
 
   .site-nav a:hover,
   .site-nav a[aria-current="page"] {
     background: var(--color-accent-soft);
     color: var(--color-accent-ink);
+    transform: translate3d(0, -1px, 0);
   }
 
   @media (max-width: 48rem) {

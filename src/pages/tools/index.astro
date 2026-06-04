@@ -1,4 +1,5 @@
 ---
+import LanguagePair from '../../components/content/LanguagePair.astro';
 import ToolCard from '../../components/cards/ToolCard.astro';
 import FilterBar from '../../components/filters/FilterBar.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -13,9 +14,13 @@ const purposes = [...new Set(tools.flatMap((tool) => tool.data.purpose))].map((p
 
 <BaseLayout title="Tools - AAA" description="Tool catalog for AAA.">
   <section class="section">
-    <p class="eyebrow">Tool Catalog</p>
-    <h1>Tools</h1>
-    <p class="page-lede">Utilities, workflows, and reusable systems with clear inputs and outputs.</p>
+    <LanguagePair
+      eyebrow="Tool Catalog"
+      title="Tools"
+      titleZh="工具库"
+      body="Utilities, workflows, and reusable systems with clear inputs and outputs."
+      bodyZh="把重复动作压缩成工具，把输入输出和适用场景写清楚。"
+    />
     <FilterBar label="Purposes" items={purposes} />
     <div class="grid">
       {tools.map((tool) => <ToolCard tool={tool} />)}

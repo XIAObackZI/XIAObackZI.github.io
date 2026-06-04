@@ -1,0 +1,82 @@
+---
+type Props = {
+  eyebrow?: string;
+  title: string;
+  titleZh?: string;
+  body?: string;
+  bodyZh?: string;
+  level?: 1 | 2;
+  align?: 'start' | 'wide';
+};
+
+const {
+  eyebrow,
+  title,
+  titleZh,
+  body,
+  bodyZh,
+  level = 1,
+  align = 'start'
+} = Astro.props;
+---
+
+<div class:list={['language-pair', `language-pair--${align}`]}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  {
+    level === 1 ? (
+      <h1>{title}</h1>
+    ) : (
+      <h2>{title}</h2>
+    )
+  }
+  {titleZh && <p class="language-pair__zh" lang="zh-Hans">{titleZh}</p>}
+  {
+    (body || bodyZh) && (
+      <div class="language-pair__body">
+        {body && <p>{body}</p>}
+        {bodyZh && <p lang="zh-Hans">{bodyZh}</p>}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .language-pair {
+    display: grid;
+    gap: var(--space-sm);
+    max-width: var(--measure);
+    min-width: 0;
+    width: 100%;
+  }
+
+  .language-pair--wide {
+    max-width: 58rem;
+  }
+
+  .language-pair__zh {
+    color: var(--color-accent-ink);
+    font-family: var(--font-sans);
+    font-size: var(--step-1);
+    font-weight: 800;
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .language-pair > h1,
+  .language-pair > h2 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .language-pair__body {
+    display: grid;
+    gap: var(--space-xs);
+    margin-top: var(--space-xs);
+  }
+
+  .language-pair__body p {
+    color: var(--color-muted);
+    margin: 0;
+    max-width: var(--measure);
+  }
+</style>

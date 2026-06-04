@@ -1,24 +1,35 @@
 ---
+import GitHubPanel from '../components/content/GitHubPanel.astro';
+import LanguagePair from '../components/content/LanguagePair.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="About - AAA" description="About AAA and this personal blog system.">
   <section class="section about">
-    <p class="eyebrow">About</p>
-    <h1>AAA</h1>
-    <p class="page-lede">
-      A builder collecting projects, tools, and technical notes in one maintainable system.
-    </p>
+    <LanguagePair
+      eyebrow="About"
+      title="Le C / XIAObackZI"
+      titleZh="一个把项目、工具和知识沉淀成系统的构建者。"
+      body="A builder collecting projects, tools, and technical notes in one maintainable system."
+      bodyZh="公开仓库只是可见部分；站点更关注项目之间的方法、约束和长期维护。"
+      align="wide"
+    />
 
     <div class="about__grid">
       <section>
         <h2>What lives here</h2>
         <p>Projects show shipped and experimental work. Tools document reusable workflows. Writing captures the reasoning behind the build.</p>
+        <p lang="zh-Hans">这里不只放结果，也放构建规则、工具边界和后续可维护性。</p>
       </section>
       <section>
         <h2>How it is maintained</h2>
         <p>The repository uses content schemas, indexed docs, verification scripts, and garbage-collection reports to keep the site tidy.</p>
+        <p lang="zh-Hans">每次重要改动都要经过文档、验证和垃圾回收检查。</p>
       </section>
+    </div>
+
+    <div class="about__github">
+      <GitHubPanel />
     </div>
   </section>
 </BaseLayout>
@@ -34,5 +45,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .about__grid section {
     border-top: var(--border-width) solid var(--color-border);
     padding-top: var(--space-lg);
+  }
+
+  .about__grid p {
+    margin-bottom: 0;
+  }
+
+  .about__github {
+    margin-top: var(--space-2xl);
   }
 </style>

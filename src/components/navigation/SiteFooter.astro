@@ -4,21 +4,25 @@ const year = new Date().getFullYear();
 const footerLinks = [
   { href: '/rss.xml', label: 'RSS' },
   { href: '/search.json', label: 'Search data' },
-  { href: '/about/', label: 'About' }
+  { href: '/about/', label: 'About' },
+  { href: 'https://github.com/XIAObackZI', label: 'GitHub' }
 ];
 ---
 
 <footer class="site-footer">
   <div>
-    <p class="footer-title">AAA</p>
-    <p class="footer-copy">A static-first portfolio and knowledge base for projects, tools, writing, and notes.</p>
+    <p class="footer-title">Le C / XIAObackZI</p>
+    <p class="footer-copy">
+      A static-first portfolio and knowledge base.
+      <span lang="zh-Hans">作品、工具、文档和构建痕迹集中在这里。</span>
+    </p>
   </div>
 
   <nav class="footer-nav" aria-label="Footer navigation">
     {footerLinks.map((link) => <a href={link.href}>{link.label}</a>)}
   </nav>
 
-  <p class="footer-meta">© {year} AAA. Built with Astro.</p>
+  <p class="footer-meta">© {year} Le C. Built with Astro, governed by the local agent harness.</p>
 </footer>
 
 <style>

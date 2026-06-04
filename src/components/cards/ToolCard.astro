@@ -45,7 +45,8 @@ const tags = [...tool.data.purpose, ...tool.data.platform];
 
 <style>
   .tool-card {
-    background: var(--color-surface-raised);
+    background:
+      linear-gradient(145deg, var(--color-surface-raised), var(--color-signal-soft));
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-raised);
@@ -53,6 +54,17 @@ const tags = [...tool.data.purpose, ...tool.data.platform];
     gap: var(--space-md);
     min-height: 100%;
     padding: var(--space-lg);
+    position: relative;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .tool-card:hover {
+    border-color: var(--color-signal);
+    box-shadow: var(--shadow-panel);
+    transform: translate3d(0, -4px, 0);
   }
 
   .tool-card__header {
@@ -79,6 +91,12 @@ const tags = [...tool.data.purpose, ...tool.data.platform];
     display: inline-flex;
     min-height: 2.75rem;
     text-decoration-thickness: 0.06em;
+  }
+
+  .tool-card__title a::after {
+    content: "";
+    inset: 0;
+    position: absolute;
   }
 
   .tool-card__summary {
@@ -118,6 +136,16 @@ const tags = [...tool.data.purpose, ...tool.data.platform];
 
     .tool-card__flow dd + dt {
       margin-top: var(--space-xs);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tool-card {
+      transition: none;
+    }
+
+    .tool-card:hover {
+      transform: none;
     }
   }
 </style>

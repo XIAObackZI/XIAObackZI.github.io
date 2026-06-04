@@ -10,6 +10,8 @@ Static-first personal blog, project portfolio, tool catalog, and knowledge base.
 - [Garbage Collection](docs/04-garbage-collection.md)
 - [Documentation Index](docs/00-index.md)
 - [Initial System Design](docs/superpowers/specs/2026-06-01-personal-blog-system-design.md)
+- [Product Context](PRODUCT.md)
+- [Design Context](DESIGN.md)
 
 ## Quick Start
 

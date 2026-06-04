@@ -1,0 +1,142 @@
+<div class="scroll-progress" aria-hidden="true">
+  <span data-scroll-progress></span>
+</div>
+<div class="ambient-egg" aria-hidden="true" data-easter-panel>
+  <span>AAA sequence online</span>
+  <strong lang="zh-Hans">构建模式已点亮</strong>
+</div>
+<div class="easter-live" role="status" aria-live="polite" aria-atomic="true" data-easter-live>
+  <span data-easter-live-en></span>
+  <span lang="zh-Hans" data-easter-live-zh></span>
+</div>
+
+<script is:inline>
+  (() => {
+    if (window.__aaaAmbientInstalled) return;
+    window.__aaaAmbientInstalled = true;
+
+    const root = document.documentElement;
+    const secret = 'aaa';
+    let buffer = '';
+    let hideTimer = 0;
+    let announceTimer = 0;
+
+    function updateProgress() {
+      const max = root.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      root.style.setProperty('--scroll-progress-ratio', String(progress));
+    }
+
+    function revealEgg() {
+      const panel = document.querySelector('[data-easter-panel]');
+      const liveEn = document.querySelector('[data-easter-live-en]');
+      const liveZh = document.querySelector('[data-easter-live-zh]');
+      if (panel) panel.setAttribute('data-active', 'true');
+      window.clearTimeout(announceTimer);
+      if (liveEn && liveZh) {
+        liveEn.textContent = '';
+        liveZh.textContent = '';
+        announceTimer = window.setTimeout(() => {
+          liveEn.textContent = 'AAA sequence online.';
+          liveZh.textContent = '构建模式已点亮。';
+        }, 20);
+      }
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => {
+        if (panel) panel.removeAttribute('data-active');
+      }, 2600);
+    }
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    document.addEventListener('keydown', (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key.length !== 1) return;
+      buffer = `${buffer}${event.key.toLowerCase()}`.slice(-secret.length);
+      if (buffer === secret) revealEgg();
+    });
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('[data-easter-trigger]')) {
+        revealEgg();
+      }
+    });
+    document.addEventListener('astro:page-load', updateProgress);
+    updateProgress();
+  })();
+</script>
+
+<style>
+  .scroll-progress {
+    background: transparent;
+    height: 3px;
+    inset: 0 0 auto;
+    pointer-events: none;
+    position: fixed;
+    z-index: calc(var(--z-header) + 2);
+  }
+
+  .scroll-progress span {
+    background: linear-gradient(90deg, var(--color-accent), var(--color-signal));
+    display: block;
+    height: 100%;
+    transform: scaleX(var(--scroll-progress-ratio, 0));
+    transform-origin: left center;
+    width: 100%;
+  }
+
+  .ambient-egg {
+    background: var(--color-ink);
+    border: var(--border-width) solid var(--color-signal);
+    border-radius: var(--radius-md);
+    bottom: var(--space-lg);
+    box-shadow: var(--shadow-command);
+    color: var(--color-canvas);
+    display: grid;
+    font-family: var(--font-mono);
+    gap: var(--space-2xs);
+    max-width: min(22rem, calc(100vw - 2rem));
+    opacity: 0;
+    padding: var(--space-md);
+    pointer-events: none;
+    position: fixed;
+    right: var(--space-lg);
+    transform: translate3d(0, 12px, 0);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out),
+      visibility var(--duration-base) var(--ease-out);
+    visibility: hidden;
+    z-index: calc(var(--z-header) + 3);
+  }
+
+  .ambient-egg strong,
+  .ambient-egg span {
+    color: inherit;
+    font-size: var(--step--1);
+    line-height: 1.45;
+  }
+
+  .ambient-egg[data-active="true"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+  }
+
+  .easter-live {
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ambient-egg,
+    .scroll-progress span {
+      transition: none;
+    }
+  }
+</style>

@@ -3,6 +3,8 @@
 ## Start Here
 
 - [Repository README](../README.md)
+- [Product Context](../PRODUCT.md)
+- [Design Context](../DESIGN.md)
 - [Initial System Design](superpowers/specs/2026-06-01-personal-blog-system-design.md)
 
 ## Architecture

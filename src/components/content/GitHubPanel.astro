@@ -1,0 +1,136 @@
+---
+const repos = [
+  { name: 'sidestore-server-list', kind: 'server list' },
+  { name: 'anisette-v3-server', kind: 'server' },
+  { name: 'AutoLogin-yibin', kind: 'automation' },
+  { name: 'translate', kind: 'tool' },
+  { name: 'PakePlus', kind: 'app packaging' },
+  { name: 'PakePlus-iOS', kind: 'ios' },
+  { name: 'PakePlus-Android', kind: 'android' },
+  { name: 'Team12_Yibin_University', kind: 'html' },
+  { name: 'FItst-desktop', kind: 'vue desktop' },
+  { name: 'cthxhywy', kind: 'javascript' }
+];
+---
+
+<aside class="github-panel" aria-labelledby="github-panel-title">
+  <div class="github-panel__heading">
+    <p class="eyebrow">GitHub / Public trace</p>
+    <h2 id="github-panel-title">XIAObackZI</h2>
+    <p lang="zh-Hans">公开仓库作为可见入口；隐藏项目不影响站点结构。</p>
+  </div>
+
+  <div class="github-panel__stats" aria-label="GitHub public summary">
+    <span><strong>10</strong> public repos</span>
+    <span><strong>Le C</strong> profile name</span>
+  </div>
+
+  <ul class="github-panel__repos" aria-label="Visible public repositories">
+    {
+      repos.map((repo) => (
+        <li>
+          <a href={`https://github.com/XIAObackZI/${repo.name}`} target="_blank" rel="noreferrer">
+            <span>{repo.name}</span>
+            <small>{repo.kind}</small>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <a class="signal-link" href="https://github.com/XIAObackZI" target="_blank" rel="noreferrer">
+    Open GitHub profile
+  </a>
+</aside>
+
+<style>
+  .github-panel {
+    border-block: var(--border-width) solid var(--color-border);
+    display: grid;
+    gap: var(--space-lg);
+    padding-block: var(--space-2xl);
+  }
+
+  .github-panel__heading {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .github-panel__heading p:not(.eyebrow) {
+    color: var(--color-muted);
+    margin: 0;
+  }
+
+  .github-panel__stats {
+    border-block: var(--border-width) solid var(--color-border);
+    display: grid;
+    gap: var(--space-md);
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    padding-block: var(--space-md);
+  }
+
+  .github-panel__stats span {
+    color: var(--color-muted);
+    display: grid;
+    font-size: var(--step--1);
+    gap: var(--space-2xs);
+  }
+
+  .github-panel__stats strong {
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: var(--step-1);
+  }
+
+  .github-panel__repos {
+    display: grid;
+    gap: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .github-panel__repos li {
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  .github-panel__repos a {
+    display: grid;
+    gap: var(--space-2xs);
+    min-height: 4.25rem;
+    padding: var(--space-sm);
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .github-panel__repos a:hover {
+    background: var(--color-signal-soft);
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .github-panel__repos span {
+    color: var(--color-ink);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+  }
+
+  .github-panel__repos small {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .github-panel__repos a {
+      transition: none;
+    }
+
+    .github-panel__repos a:hover {
+      transform: none;
+    }
+  }
+</style>

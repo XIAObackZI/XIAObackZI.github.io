@@ -1,4 +1,5 @@
 ---
+import LanguagePair from '../../components/content/LanguagePair.astro';
 import TagList from '../../components/content/TagList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getNotes } from '../../lib/content';
@@ -9,9 +10,13 @@ const notes = await getNotes();
 
 <BaseLayout title="Notes - AAA" description="Knowledge-base notes from AAA.">
   <section class="section">
-    <p class="eyebrow">Knowledge Base</p>
-    <h1>Notes</h1>
-    <p class="page-lede">Short research notes and evergreen fragments.</p>
+    <LanguagePair
+      eyebrow="Knowledge Base"
+      title="Notes"
+      titleZh="知识片段"
+      body="Short research notes and evergreen fragments."
+      bodyZh="小块信息先进入系统，再逐步长成可复用的判断。"
+    />
     <div class="note-list">
       {
         notes.map((note) => (

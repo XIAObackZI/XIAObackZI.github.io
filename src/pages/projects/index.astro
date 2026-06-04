@@ -1,4 +1,5 @@
 ---
+import LanguagePair from '../../components/content/LanguagePair.astro';
 import ProjectCard from '../../components/cards/ProjectCard.astro';
 import FilterBar from '../../components/filters/FilterBar.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -13,9 +14,13 @@ const types = [...new Set(projects.map((project) => project.data.type))].map((ty
 
 <BaseLayout title="Projects - AAA" description="Project catalog for AAA.">
   <section class="section">
-    <p class="eyebrow">Project Catalog</p>
-    <h1>Projects</h1>
-    <p class="page-lede">Built systems, experiments, and active work with traceable context.</p>
+    <LanguagePair
+      eyebrow="Project Catalog"
+      title="Projects"
+      titleZh="项目库"
+      body="Built systems, experiments, and active work with traceable context."
+      bodyZh="每个项目都保留状态、技术栈和可回溯的构建语境。"
+    />
     <FilterBar label="Types" items={types} />
     <div class="grid">
       {projects.map((project) => <ProjectCard project={project} />)}

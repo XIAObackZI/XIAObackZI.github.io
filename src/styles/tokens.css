@@ -19,6 +19,9 @@
   --color-accent-ink: oklch(31% 0.09 36);
   --color-focus: oklch(56% 0.14 205);
   --color-selection: oklch(82% 0.065 205);
+  --color-signal: oklch(58% 0.13 205);
+  --color-signal-soft: oklch(88% 0.05 205);
+  --color-noise: oklch(38% 0.025 82 / 5%);
 
   --space-2xs: 0.25rem;
   --space-xs: 0.5rem;
@@ -29,19 +32,18 @@
   --space-2xl: 3rem;
   --space-3xl: 4.5rem;
   --space-4xl: 6rem;
+  --space-5xl: 8rem;
 
-  --step--1: clamp(0.875rem, 0.84rem + 0.18vw, 0.96rem);
-  --step-0: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
-  --step-1: clamp(1.22rem, 1.13rem + 0.45vw, 1.5rem);
-  --step-2: clamp(1.55rem, 1.36rem + 0.94vw, 2.125rem);
-  --step-3: clamp(2rem, 1.65rem + 1.75vw, 3rem);
-  --step-4: clamp(2.65rem, 2.02rem + 3.15vw, 4.75rem);
+  --step--1: 0.9rem;
+  --step-0: 1.05rem;
+  --step-1: 1.35rem;
+  --step-2: 1.95rem;
+  --step-3: 2.7rem;
+  --step-4: 4.25rem;
 
   --leading-tight: 1.08;
   --leading-heading: 1.16;
   --leading-body: 1.68;
-
-  --tracking-caps: 0;
 
   --container: 72rem;
   --container-narrow: 48rem;
@@ -49,13 +51,19 @@
 
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
   --border-width: 1px;
 
   --shadow-raised: 0 1px 2px oklch(22% 0.018 84 / 8%);
+  --shadow-panel: 0 18px 60px oklch(24% 0.025 84 / 14%);
+  --shadow-command: 0 18px 48px oklch(14% 0.02 84 / 32%);
 
   --duration-fast: 160ms;
   --duration-base: 220ms;
+  --duration-slow: 620ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
 
+  --z-ambient: 0;
   --z-header: 20;
 }

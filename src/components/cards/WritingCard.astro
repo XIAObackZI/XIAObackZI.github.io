@@ -36,7 +36,8 @@ const postHref = `/writing/${post.slug}/`;
 
 <style>
   .writing-card {
-    background: var(--color-surface-raised);
+    background:
+      linear-gradient(145deg, var(--color-surface-raised), var(--color-surface));
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-raised);
@@ -44,6 +45,17 @@ const postHref = `/writing/${post.slug}/`;
     gap: var(--space-md);
     min-height: 100%;
     padding: var(--space-lg);
+    position: relative;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .writing-card:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-panel);
+    transform: translate3d(0, -4px, 0);
   }
 
   .writing-card__date {
@@ -70,6 +82,12 @@ const postHref = `/writing/${post.slug}/`;
     text-decoration-thickness: 0.06em;
   }
 
+  .writing-card__title a::after {
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+
   .writing-card__body p {
     color: var(--color-ink-soft);
     margin: 0;
@@ -85,5 +103,15 @@ const postHref = `/writing/${post.slug}/`;
   .writing-card__series span {
     color: var(--color-ink-soft);
     font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .writing-card {
+      transition: none;
+    }
+
+    .writing-card:hover {
+      transform: none;
+    }
   }
 </style>

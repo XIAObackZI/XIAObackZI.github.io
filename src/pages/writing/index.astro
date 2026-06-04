@@ -1,4 +1,5 @@
 ---
+import LanguagePair from '../../components/content/LanguagePair.astro';
 import WritingCard from '../../components/cards/WritingCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPublishedWriting } from '../../lib/content';
@@ -8,9 +9,13 @@ const writing = await getPublishedWriting();
 
 <BaseLayout title="Writing - AAA" description="Writing and build notes from AAA.">
   <section class="section">
-    <p class="eyebrow">Writing</p>
-    <h1>Writing</h1>
-    <p class="page-lede">Essays, build logs, tutorials, and technical notes.</p>
+    <LanguagePair
+      eyebrow="Writing"
+      title="Writing"
+      titleZh="写作与构建记录"
+      body="Essays, build logs, tutorials, and technical notes."
+      bodyZh="记录为什么这样做，怎么验证，以及下一次如何少走弯路。"
+    />
     <div class="grid">
       {writing.map((post) => <WritingCard post={post} />)}
     </div>

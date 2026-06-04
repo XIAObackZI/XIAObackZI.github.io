@@ -5,3 +5,5 @@ dist/
 .env.*
 npm-debug.log*
 .playwright-mcp/
+preview-*.log
+preview-*.err.log
