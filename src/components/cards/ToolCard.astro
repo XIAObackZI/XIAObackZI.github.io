@@ -1,5 +1,6 @@
 ---
 import type { ToolEntry } from '../../lib/content';
+import { getToolStatusLabel } from '../../lib/labels';
 import TagList from '../content/TagList.astro';
 
 type Props = {
@@ -11,18 +12,28 @@ const { tool, headingLevel = 2 } = Astro.props;
 const HeadingTag = `h${headingLevel}` as 'h2' | 'h3';
 const toolHref = `/tools/${tool.slug}/`;
 const tags = [...tool.data.purpose, ...tool.data.platform];
+const statusLabel = getToolStatusLabel(tool.data.status);
 ---
 
 <article class="tool-card">
   <span class="tool-card__stripe" aria-hidden="true"></span>
   <header class="tool-card__header">
-    <p class="tool-card__status">{tool.data.status}</p>
+    <p class="tool-card__status">
+      <span data-lang="en">{statusLabel.en}</span>
+      <span data-lang="zh" lang="zh-Hans">{statusLabel.zh}</span>
+    </p>
     <HeadingTag class="tool-card__title">
-      <a href={toolHref}>{tool.data.title}</a>
+      <a href={toolHref}>
+        <span data-lang={tool.data.titleZh ? 'en' : undefined}>{tool.data.title}</span>
+        {tool.data.titleZh && <span data-lang="zh" lang="zh-Hans">{tool.data.titleZh}</span>}
+      </a>
     </HeadingTag>
   </header>
 
-  <p class="tool-card__summary">{tool.data.summary}</p>
+  <p class="tool-card__summary">
+    <span data-lang={tool.data.summaryZh ? 'en' : undefined}>{tool.data.summary}</span>
+    {tool.data.summaryZh && <span data-lang="zh" lang="zh-Hans">{tool.data.summaryZh}</span>}
+  </p>
 
   {
     (tool.data.input || tool.data.output) && (
@@ -33,7 +44,10 @@ const tags = [...tool.data.purpose, ...tool.data.platform];
               <span data-lang="en">Input</span>
               <span data-lang="zh" lang="zh-Hans">输入</span>
             </dt>
-            <dd>{tool.data.input}</dd>
+            <dd>
+              <span data-lang={tool.data.inputZh ? 'en' : undefined}>{tool.data.input}</span>
+              {tool.data.inputZh && <span data-lang="zh" lang="zh-Hans">{tool.data.inputZh}</span>}
+            </dd>
           </>
         )}
         {tool.data.output && (
@@ -42,7 +56,10 @@ const tags = [...tool.data.purpose, ...tool.data.platform];
               <span data-lang="en">Output</span>
               <span data-lang="zh" lang="zh-Hans">输出</span>
             </dt>
-            <dd>{tool.data.output}</dd>
+            <dd>
+              <span data-lang={tool.data.outputZh ? 'en' : undefined}>{tool.data.output}</span>
+              {tool.data.outputZh && <span data-lang="zh" lang="zh-Hans">{tool.data.outputZh}</span>}
+            </dd>
           </>
         )}
       </dl>

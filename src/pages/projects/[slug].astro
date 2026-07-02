@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import TagList from '../../components/content/TagList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjectStatusLabel, getProjectTypeLabel } from '../../lib/labels';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -10,15 +11,51 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
+const statusLabel = getProjectStatusLabel(project.data.status);
+const typeLabel = getProjectTypeLabel(project.data.type);
+const pageTitle = project.data.titleZh
+  ? `${project.data.titleZh} / ${project.data.title} - AAA`
+  : `${project.data.title} - AAA`;
+const pageDescription = project.data.summaryZh ?? project.data.summary;
+const hasChineseDetail = Boolean(project.data.scopeZh || project.data.implementationZh);
 ---
 
-<BaseLayout title={`${project.data.title} - AAA`} description={project.data.summary}>
+<BaseLayout title={pageTitle} description={pageDescription}>
   <article class="section detail">
-    <p class="eyebrow">{project.data.status} / {project.data.year}</p>
-    <h1>{project.data.title}</h1>
-    <p class="page-lede">{project.data.summary}</p>
+    <p class="eyebrow">
+      <span data-lang="en">{statusLabel.en} / {typeLabel.en} / {project.data.year}</span>
+      <span data-lang="zh" lang="zh-Hans">{statusLabel.zh} / {typeLabel.zh} / {project.data.year}</span>
+    </p>
+    <h1>
+      <span data-lang={project.data.titleZh ? 'en' : undefined}>{project.data.title}</span>
+      {project.data.titleZh && <span data-lang="zh" lang="zh-Hans">{project.data.titleZh}</span>}
+    </h1>
+    <p class="page-lede">
+      <span data-lang={project.data.summaryZh ? 'en' : undefined}>{project.data.summary}</span>
+      {project.data.summaryZh && <span data-lang="zh" lang="zh-Hans">{project.data.summaryZh}</span>}
+    </p>
     <TagList tags={project.data.stack} label={`${project.data.title} stack`} />
-    <div class="prose detail__content">
+
+    {
+      hasChineseDetail && (
+        <div class="prose detail__content" data-lang="zh" lang="zh-Hans">
+          {project.data.scopeZh && (
+            <>
+              <h2>范围</h2>
+              <p>{project.data.scopeZh}</p>
+            </>
+          )}
+          {project.data.implementationZh && (
+            <>
+              <h2>实现说明</h2>
+              <p>{project.data.implementationZh}</p>
+            </>
+          )}
+        </div>
+      )
+    }
+
+    <div class="prose detail__content" data-lang={hasChineseDetail ? 'en' : undefined}>
       <Content />
     </div>
   </article>

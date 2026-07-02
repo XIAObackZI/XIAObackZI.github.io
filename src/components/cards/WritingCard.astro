@@ -16,8 +16,10 @@ const postHref = `/writing/${post.slug}/`;
 <article class="writing-card">
   <div class="writing-card__rail" aria-hidden="true"></div>
   <time class="writing-card__date" datetime={post.data.publishedAt.toISOString()}>
-    <span>log</span>
-    {formatDate(post.data.publishedAt)}
+    <span class="writing-card__date-label" data-lang="en">log</span>
+    <span class="writing-card__date-label" data-lang="zh" lang="zh-Hans">记录</span>
+    <span data-lang="en">{formatDate(post.data.publishedAt, 'en')}</span>
+    <span data-lang="zh" lang="zh-Hans">{formatDate(post.data.publishedAt, 'zh')}</span>
   </time>
 
   <div class="writing-card__body">
@@ -83,7 +85,7 @@ const postHref = `/writing/${post.slug}/`;
     text-transform: uppercase;
   }
 
-  .writing-card__date span {
+  .writing-card__date-label {
     background: var(--color-ink);
     border-radius: var(--radius-sm);
     color: var(--color-canvas);

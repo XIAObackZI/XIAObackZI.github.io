@@ -4,10 +4,12 @@ import ToolCard from '../../components/cards/ToolCard.astro';
 import FilterBar from '../../components/filters/FilterBar.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getTools } from '../../lib/content';
+import { getToolPurposeZh } from '../../lib/labels';
 
 const tools = await getTools();
 const purposes = [...new Set(tools.flatMap((tool) => tool.data.purpose))].map((purpose) => ({
   label: purpose,
+  labelZh: getToolPurposeZh(purpose),
   count: tools.filter((tool) => tool.data.purpose.includes(purpose)).length
 }));
 ---
@@ -16,6 +18,7 @@ const purposes = [...new Set(tools.flatMap((tool) => tool.data.purpose))].map((p
   <section class="section">
     <LanguagePair
       eyebrow="Tool Catalog"
+      eyebrowZh="工具目录"
       title="Tools"
       titleZh="工具库"
       body="Utilities, workflows, and reusable systems with clear inputs and outputs."

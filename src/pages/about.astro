@@ -8,6 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="section about">
     <LanguagePair
       eyebrow="About"
+      eyebrowZh="关于"
       title="Le C / XIAObackZI"
       titleZh="一个把项目、工具和知识沉淀成系统的构建者。"
       body="A builder collecting projects, tools, and technical notes in one maintainable system."
@@ -17,14 +18,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <div class="about__grid">
       <section>
-        <h2>What lives here</h2>
-        <p>Projects show shipped and experimental work. Tools document reusable workflows. Writing captures the reasoning behind the build.</p>
-        <p lang="zh-Hans">这里不只放结果，也放构建规则、工具边界和后续可维护性。</p>
+        <h2>
+          <span data-lang="en">What lives here</span>
+          <span data-lang="zh" lang="zh-Hans">这里放什么</span>
+        </h2>
+        <p data-lang="en">Projects show shipped and experimental work. Tools document reusable workflows. Writing captures the reasoning behind the build.</p>
+        <p data-lang="zh" lang="zh-Hans">这里不只放结果，也放构建规则、工具边界和后续可维护性。</p>
       </section>
       <section>
-        <h2>How it is maintained</h2>
-        <p>The repository uses content schemas, indexed docs, verification scripts, and garbage-collection reports to keep the site tidy.</p>
-        <p lang="zh-Hans">每次重要改动都要经过文档、验证和垃圾回收检查。</p>
+        <h2>
+          <span data-lang="en">How it is maintained</span>
+          <span data-lang="zh" lang="zh-Hans">如何维护</span>
+        </h2>
+        <p data-lang="en">The repository uses content schemas, indexed docs, verification scripts, and garbage-collection reports to keep the site tidy.</p>
+        <p data-lang="zh" lang="zh-Hans">每次重要改动都要经过文档、验证和垃圾回收检查。</p>
       </section>
     </div>
 

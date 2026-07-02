@@ -1,5 +1,6 @@
 ---
 title: Static-First Site Architecture
+titleZh: 静态优先站点架构
 createdAt: 2026-06-01
 tags:
   - astro

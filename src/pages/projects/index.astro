@@ -4,10 +4,12 @@ import ProjectCard from '../../components/cards/ProjectCard.astro';
 import FilterBar from '../../components/filters/FilterBar.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getProjects } from '../../lib/content';
+import { getProjectTypeLabel } from '../../lib/labels';
 
 const projects = await getProjects();
 const types = [...new Set(projects.map((project) => project.data.type))].map((type) => ({
-  label: type,
+  label: getProjectTypeLabel(type).en,
+  labelZh: getProjectTypeLabel(type).zh,
   count: projects.filter((project) => project.data.type === type).length
 }));
 
@@ -40,6 +42,7 @@ const reservedSlots = [
   <section class="section projects-page">
     <LanguagePair
       eyebrow="Project Catalog"
+      eyebrowZh="项目目录"
       title="A project catalog with room to grow."
       titleZh="项目库先把位置留好，作品会陆续填进来。"
       body="Published work appears first. Reserved slots show where future case studies will live, without needing the project details today."

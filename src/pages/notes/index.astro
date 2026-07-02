@@ -4,6 +4,7 @@ import TagList from '../../components/content/TagList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getNotes } from '../../lib/content';
 import { formatDate } from '../../lib/dates';
+import { getNoteStatusLabel } from '../../lib/labels';
 
 const notes = await getNotes();
 ---
@@ -12,6 +13,7 @@ const notes = await getNotes();
   <section class="section">
     <LanguagePair
       eyebrow="Knowledge Base"
+      eyebrowZh="知识库"
       title="Notes"
       titleZh="知识片段"
       body="Short research notes and evergreen fragments."
@@ -22,8 +24,18 @@ const notes = await getNotes();
         notes.map((note) => (
           <article class="note-item" id={note.slug}>
             <div>
-              <p class="eyebrow">{note.data.status} / {formatDate(note.data.createdAt)}</p>
-              <h2>{note.data.title}</h2>
+              <p class="eyebrow">
+                <span data-lang="en">
+                  {getNoteStatusLabel(note.data.status).en} / {formatDate(note.data.createdAt, 'en')}
+                </span>
+                <span data-lang="zh" lang="zh-Hans">
+                  {getNoteStatusLabel(note.data.status).zh} / {formatDate(note.data.createdAt, 'zh')}
+                </span>
+              </p>
+              <h2>
+                <span data-lang={note.data.titleZh ? 'en' : undefined}>{note.data.title}</span>
+                {note.data.titleZh && <span data-lang="zh" lang="zh-Hans">{note.data.titleZh}</span>}
+              </h2>
             </div>
             <TagList tags={note.data.tags} label={`${note.data.title} tags`} compact />
           </article>

@@ -15,7 +15,10 @@ const { Content } = await render(post);
 
 <BaseLayout title={`${post.data.title} - AAA`} description={post.data.description}>
   <article class="section detail">
-    <p class="eyebrow">{formatDate(post.data.publishedAt)}</p>
+    <p class="eyebrow">
+      <span data-lang="en">{formatDate(post.data.publishedAt, 'en')}</span>
+      <span data-lang="zh" lang="zh-Hans">{formatDate(post.data.publishedAt, 'zh')}</span>
+    </p>
     <h1>{post.data.title}</h1>
     <p class="page-lede">{post.data.description}</p>
     <TagList tags={post.data.tags} label={`${post.data.title} tags`} />

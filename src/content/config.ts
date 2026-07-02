@@ -6,7 +6,11 @@ const projects = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    titleZh: z.string().optional(),
     summary: z.string().max(220),
+    summaryZh: z.string().max(220).optional(),
+    scopeZh: z.string().optional(),
+    implementationZh: z.string().optional(),
     status: z.enum(['active', 'paused', 'archived', 'experimental']),
     type: z.enum(['app', 'website', 'automation', 'library', 'research', 'other']),
     stack: z.array(z.string()).default([]),
@@ -24,11 +28,16 @@ const tools = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    titleZh: z.string().optional(),
     summary: z.string().max(220),
+    summaryZh: z.string().max(220).optional(),
     status: z.enum(['active', 'experimental', 'deprecated', 'internal']),
     purpose: z.array(z.string()).default([]),
     input: z.string().optional(),
+    inputZh: z.string().optional(),
     output: z.string().optional(),
+    outputZh: z.string().optional(),
+    useCaseZh: z.string().optional(),
     platform: z.array(z.string()).default([]),
     project: reference('projects').optional(),
     featured: z.boolean().default(false)
@@ -39,6 +48,7 @@ const writing = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    titleZh: z.string().optional(),
     description: z.string().max(260),
     publishedAt: z.date(),
     updatedAt: z.date().optional(),
@@ -53,6 +63,7 @@ const notes = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    titleZh: z.string().optional(),
     createdAt: z.date(),
     updatedAt: z.date().optional(),
     tags: slugList,

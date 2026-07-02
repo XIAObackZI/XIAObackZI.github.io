@@ -1,6 +1,7 @@
 ---
 type Props = {
   eyebrow?: string;
+  eyebrowZh?: string;
   title: string;
   titleZh?: string;
   body?: string;
@@ -11,6 +12,7 @@ type Props = {
 
 const {
   eyebrow,
+  eyebrowZh,
   title,
   titleZh,
   body,
@@ -21,7 +23,14 @@ const {
 ---
 
 <div class:list={['language-pair', `language-pair--${align}`]}>
-  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  {
+    eyebrow && (
+      <p class="eyebrow">
+        <span data-lang={eyebrowZh ? 'en' : undefined}>{eyebrow}</span>
+        {eyebrowZh && <span data-lang="zh" lang="zh-Hans">{eyebrowZh}</span>}
+      </p>
+    )
+  }
   {
     level === 1 ? (
       <h1>

@@ -51,7 +51,10 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
     <title>{title}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">
+      <span data-lang="en">Skip to main content</span>
+      <span data-lang="zh" lang="zh-Hans">跳到主要内容</span>
+    </a>
     <AmbientEffects />
     <LocaleController />
     <ThemeController />

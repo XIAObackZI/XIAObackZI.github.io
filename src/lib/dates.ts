@@ -6,8 +6,8 @@ type SortableContentEntry = {
   };
 };
 
-export function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat('en', {
+export function formatDate(date: Date, locale: 'en' | 'zh' = 'en'): string {
+  return new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en', {
     year: 'numeric',
     month: 'short',
     day: '2-digit'

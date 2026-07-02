@@ -1,21 +1,21 @@
 ---
 const repos = [
-  { name: 'sidestore-server-list', kind: 'server list' },
-  { name: 'anisette-v3-server', kind: 'server' },
-  { name: 'AutoLogin-yibin', kind: 'automation' },
-  { name: 'translate', kind: 'tool' },
-  { name: 'PakePlus', kind: 'app packaging' },
-  { name: 'PakePlus-iOS', kind: 'ios' },
-  { name: 'PakePlus-Android', kind: 'android' },
-  { name: 'Team12_Yibin_University', kind: 'html' },
-  { name: 'FItst-desktop', kind: 'vue desktop' },
-  { name: 'cthxhywy', kind: 'javascript' }
+  { name: 'sidestore-server-list', kind: 'server list', kindZh: '服务器列表' },
+  { name: 'anisette-v3-server', kind: 'server', kindZh: '服务端' },
+  { name: 'AutoLogin-yibin', kind: 'automation', kindZh: '自动化' },
+  { name: 'translate', kind: 'tool', kindZh: '工具' },
+  { name: 'PakePlus', kind: 'app packaging', kindZh: '应用封装' },
+  { name: 'PakePlus-iOS', kind: 'ios', kindZh: 'iOS' },
+  { name: 'PakePlus-Android', kind: 'android', kindZh: 'Android' },
+  { name: 'Team12_Yibin_University', kind: 'html', kindZh: 'HTML' },
+  { name: 'FItst-desktop', kind: 'vue desktop', kindZh: 'Vue 桌面端' },
+  { name: 'cthxhywy', kind: 'javascript', kindZh: 'JavaScript' }
 ];
 
 const localSignals = [
-  { name: 'AI psych system', kind: 'React / FastAPI / Tauri' },
-  { name: 'Line corridor cleanup', kind: 'Vue / UniApp / Docker' },
-  { name: 'Camera easter egg lab', kind: 'Vue / Vite / MediaPipe' }
+  { name: 'AI psych system', nameZh: 'AI 心理评估系统', kind: 'React / FastAPI / Tauri' },
+  { name: 'Line corridor cleanup', nameZh: '线路走廊清理系统', kind: 'Vue / UniApp / Docker' },
+  { name: 'Camera easter egg lab', nameZh: '摄像头彩蛋实验', kind: 'Vue / Vite / MediaPipe' }
 ];
 ---
 
@@ -56,8 +56,11 @@ const localSignals = [
       repos.map((repo) => (
         <li>
           <a href={`https://github.com/XIAObackZI/${repo.name}`} target="_blank" rel="noreferrer">
-            <span>{repo.name}</span>
-            <small>{repo.kind}</small>
+            <span class="github-panel__repo-name">{repo.name}</span>
+            <small>
+              <span data-lang="en">{repo.kind}</span>
+              <span data-lang="zh" lang="zh-Hans">{repo.kindZh}</span>
+            </small>
           </a>
         </li>
       ))
@@ -67,8 +70,11 @@ const localSignals = [
   <div class="github-panel__local" aria-label="Local private project signals">
     {
       localSignals.map((signal) => (
-        <span>
-          <strong>{signal.name}</strong>
+        <span class="github-panel__local-item">
+          <strong>
+            <span data-lang="en">{signal.name}</span>
+            <span data-lang="zh" lang="zh-Hans">{signal.nameZh}</span>
+          </strong>
           <small>{signal.kind}</small>
         </span>
       ))
@@ -166,7 +172,7 @@ const localSignals = [
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   }
 
-  .github-panel__local span {
+  .github-panel__local-item {
     background: color-mix(in oklch, var(--color-surface), transparent 18%);
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-sm);
@@ -211,7 +217,7 @@ const localSignals = [
     transform: translate3d(0, -2px, 0);
   }
 
-  .github-panel__repos span {
+  .github-panel__repo-name {
     color: var(--color-ink);
     font-weight: 800;
     overflow-wrap: anywhere;

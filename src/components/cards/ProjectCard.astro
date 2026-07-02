@@ -1,5 +1,6 @@
 ---
 import type { ProjectEntry } from '../../lib/content';
+import { getProjectStatusLabel, getProjectTypeLabel } from '../../lib/labels';
 import TagList from '../content/TagList.astro';
 
 type Props = {
@@ -10,6 +11,8 @@ type Props = {
 const { project, headingLevel = 2 } = Astro.props;
 const HeadingTag = `h${headingLevel}` as 'h2' | 'h3';
 const projectHref = `/projects/${project.slug}/`;
+const statusLabel = getProjectStatusLabel(project.data.status);
+const typeLabel = getProjectTypeLabel(project.data.type);
 const links = [
   project.data.demoUrl ? { href: project.data.demoUrl, label: 'Demo', labelZh: '演示' } : null,
   project.data.repoUrl ? { href: project.data.repoUrl, label: 'Repo', labelZh: '仓库' } : null
@@ -19,16 +22,28 @@ const links = [
 <article class="project-card">
   <span class="project-card__signal" aria-hidden="true"></span>
   <div class="project-card__meta" aria-label="Project metadata">
-    <span>{project.data.status}</span>
-    <span>{project.data.type}</span>
+    <span>
+      <span data-lang="en">{statusLabel.en}</span>
+      <span data-lang="zh" lang="zh-Hans">{statusLabel.zh}</span>
+    </span>
+    <span>
+      <span data-lang="en">{typeLabel.en}</span>
+      <span data-lang="zh" lang="zh-Hans">{typeLabel.zh}</span>
+    </span>
     <span>{project.data.year}</span>
   </div>
 
   <div class="project-card__body">
     <HeadingTag class="project-card__title">
-      <a href={projectHref}>{project.data.title}</a>
+      <a href={projectHref}>
+        <span data-lang={project.data.titleZh ? 'en' : undefined}>{project.data.title}</span>
+        {project.data.titleZh && <span data-lang="zh" lang="zh-Hans">{project.data.titleZh}</span>}
+      </a>
     </HeadingTag>
-    <p>{project.data.summary}</p>
+    <p>
+      <span data-lang={project.data.summaryZh ? 'en' : undefined}>{project.data.summary}</span>
+      {project.data.summaryZh && <span data-lang="zh" lang="zh-Hans">{project.data.summaryZh}</span>}
+    </p>
   </div>
 
   <TagList tags={project.data.stack} label={`${project.data.title} stack`} compact />

@@ -1,6 +1,7 @@
 ---
 type FilterItem = {
   label: string;
+  labelZh?: string;
   href?: string;
   count?: number;
   current?: boolean;
@@ -36,9 +37,10 @@ const normalizedItems = items.map((item) =>
               href={item.href}
               aria-current={item.current ? 'page' : undefined}
             >
-              <span>{item.label}</span>
+              <span data-lang={item.labelZh ? 'en' : undefined}>{item.label}</span>
+              {item.labelZh && <span data-lang="zh" lang="zh-Hans">{item.labelZh}</span>}
               {typeof item.count === 'number' && (
-                <span class="filter-bar__count" aria-label={`${item.count} items`}>
+                <span class="filter-bar__count" aria-label={`${item.count} items / ${item.count} 个条目`}>
                   {item.count}
                 </span>
               )}
