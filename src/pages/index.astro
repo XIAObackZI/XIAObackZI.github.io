@@ -10,65 +10,256 @@ import { getFeaturedProjects, getFeaturedTools, getPublishedWriting } from '../l
 const projects = await getFeaturedProjects();
 const tools = await getFeaturedTools();
 const writing = (await getPublishedWriting()).slice(0, 3);
+
+const capabilitySignals = [
+  { metric: 'Static', label: 'Astro architecture', labelZh: 'Astro 静态架构' },
+  { metric: 'Agent', label: 'workflow governance', labelZh: '工作流约束' },
+  { metric: 'UI', label: 'product design taste', labelZh: '产品视觉判断' },
+  { metric: 'Repos', label: 'private project radar', labelZh: '私有项目雷达' }
+];
+
+const abilities = [
+  {
+    title: 'Frontend systems',
+    titleZh: '前端系统',
+    text: 'Astro, MDX, schema-driven content, bilingual UI, and static-first performance.',
+    textZh: 'Astro、MDX、内容 schema、双语界面与静态优先性能。'
+  },
+  {
+    title: 'Product design',
+    titleZh: '产品设计',
+    text: 'Hierarchy, motion, interaction states, responsive structure, and visual direction.',
+    textZh: '信息层级、动效、交互状态、响应式结构和视觉方向。'
+  },
+  {
+    title: 'Automation craft',
+    titleZh: '自动化能力',
+    text: 'Repository checks, agent harnesses, repeatable scripts, and documentation loops.',
+    textZh: '仓库检查、agent harness、可复用脚本和文档闭环。'
+  }
+];
+
+const reservedProjectSlots = [
+  {
+    code: 'R-01',
+    title: 'AI psychology system',
+    titleZh: 'AI 心理评估系统',
+    summary: 'Drawing analysis, scale reports, dashboards, counselor workflows, and desktop packaging.',
+    summaryZh: '绘画分析、量表报告、数据看板、咨询师流程和桌面端封装。',
+    tags: ['React', 'FastAPI', 'Tauri']
+  },
+  {
+    code: 'R-02',
+    title: 'Line corridor operations',
+    titleZh: '线路走廊清理系统',
+    summary: 'Backend service, Vue management console, WeChat mini program, and Docker deployment.',
+    summaryZh: '后端服务、Vue 管理端、微信小程序和 Docker 部署链路。',
+    tags: ['Vue', 'UniApp', 'Docker']
+  },
+  {
+    code: 'R-03',
+    title: 'Camera easter egg lab',
+    titleZh: '摄像头彩蛋实验',
+    summary: 'Local camera interaction, gesture and expression signals, Canvas rendering, and fallback modes.',
+    summaryZh: '本地摄像头交互、手势与表情信号、Canvas 渲染和降级模式。',
+    tags: ['Vue', 'Vite', 'MediaPipe']
+  }
+];
 ---
 
 <BaseLayout title="AAA - Personal Blog">
   <section class="section hero">
-    <LanguagePair
-      eyebrow="Le C / XIAObackZI"
-      title="Projects, tools, and a traceable build system."
-      titleZh="把项目、工具和构建痕迹收束成一个可维护的个人系统。"
-      body="A static-first portfolio that treats public work, notes, and agent rules as one readable interface."
-      bodyZh="展示公开项目，也保留隐藏工作之外的结构、方法和技术判断。"
-      align="wide"
-    />
-    <button class="hero__console" data-easter-trigger type="button" aria-label="Activate AAA easter egg">
-      <span>type AAA</span>
-      <strong>signal.ready()</strong>
-      <small lang="zh-Hans">输入 AAA 或点击这里触发彩蛋</small>
-    </button>
+    <div class="hero__copy">
+      <p class="hero__tag">Le C / XIAObackZI / Capability Portfolio</p>
+      <LanguagePair
+        title="Sharp interfaces. Practical tools. Traceable systems."
+        titleZh={`界面与工具
+系统要锋利
+可用且可追踪`}
+        body="A personal blog rebuilt as a capability surface: product thinking, frontend execution, automation discipline, and enough visual voltage to be remembered."
+        bodyZh="这个个人博客会作为能力展示面：产品思维、前端执行、自动化纪律，以及足够鲜明的视觉记忆点。"
+        align="wide"
+      />
+      <div class="hero__actions" aria-label="Primary actions">
+        <a class="hero__primary" href="/projects/">
+          <span data-lang="en">Scan project slots</span>
+          <span data-lang="zh" lang="zh-Hans">查看项目预留区</span>
+        </a>
+        <a class="hero__secondary" href="/about/">
+          <span data-lang="en">Read capability profile</span>
+          <span data-lang="zh" lang="zh-Hans">查看能力档案</span>
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero__console" aria-label="Capability signal board">
+      <figure class="hero__visual">
+        <img
+          src="/capability-signal.png"
+          alt="Abstract capability signal board with grids, bars, waveform, and colored engineering panels"
+          width="1200"
+          height="800"
+          loading="eager"
+          decoding="async"
+        />
+      </figure>
+      <button class="hero__trigger" data-easter-trigger type="button" aria-label="触发 AAA 彩蛋 / Activate AAA easter egg">
+        <span>AAA telemetry</span>
+        <strong>signal.ready()</strong>
+        <small data-lang="en">Capability surface online</small>
+        <small data-lang="zh" lang="zh-Hans">能力展示面已上线</small>
+      </button>
+      <div class="hero__signals">
+        {
+          capabilitySignals.map((item) => (
+            <span>
+              <strong>{item.metric}</strong>
+              <small data-lang="en">{item.label}</small>
+              <small data-lang="zh" lang="zh-Hans">{item.labelZh}</small>
+            </span>
+          ))
+        }
+      </div>
+    </aside>
+  </section>
+
+  <section class="section ability-band" aria-labelledby="ability-profile">
+    <div class="ability-band__heading">
+      <p class="eyebrow">
+        <span data-lang="en">Personal capability</span>
+        <span data-lang="zh" lang="zh-Hans">个人能力</span>
+      </p>
+      <h2 id="ability-profile">
+        <span data-lang="en">Design taste meets engineering discipline.</span>
+        <span data-lang="zh" lang="zh-Hans">设计品味和工程纪律在这里合流。</span>
+      </h2>
+    </div>
+    <div class="ability-grid">
+      {
+        abilities.map((ability, index) => (
+          <article class="ability-card">
+            <span class="ability-card__index">0{index + 1}</span>
+            <h3>
+              <span data-lang="en">{ability.title}</span>
+              <span data-lang="zh" lang="zh-Hans">{ability.titleZh}</span>
+            </h3>
+            <p data-lang="en">{ability.text}</p>
+            <p data-lang="zh" lang="zh-Hans">{ability.textZh}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section project-slots" aria-labelledby="reserved-projects">
+    <div class="project-slots__intro">
+      <p class="eyebrow">
+        <span data-lang="en">Reserved project surface</span>
+        <span data-lang="zh" lang="zh-Hans">项目预留区</span>
+      </p>
+      <h2 id="reserved-projects">
+        <span data-lang="en">Private work becomes a public signal without exposing the private parts.</span>
+        <span data-lang="zh" lang="zh-Hans">私有项目可以变成公开信号，但不暴露私有部分。</span>
+      </h2>
+      <p data-lang="en">Local repositories are summarized as capability radar: stack, problem shape, and publish boundary.</p>
+      <p data-lang="zh" lang="zh-Hans">本地仓库会被整理成能力雷达：技术栈、问题类型和公开边界清楚可见。</p>
+    </div>
+    <div class="slot-track">
+      {
+        reservedProjectSlots.map((slot) => (
+          <article class="slot-card">
+            <span class="slot-card__code">{slot.code}</span>
+            <h3>
+              <span data-lang="en">{slot.title}</span>
+              <span data-lang="zh" lang="zh-Hans">{slot.titleZh}</span>
+            </h3>
+            <p data-lang="en">{slot.summary}</p>
+            <p data-lang="zh" lang="zh-Hans">{slot.summaryZh}</p>
+            <ul aria-label={`${slot.title} tags`}>
+              {slot.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
   </section>
 
   <section class="section section--split" aria-labelledby="featured-projects">
     <div class="section__heading">
-      <p class="eyebrow">Selected Work</p>
-      <h2 id="featured-projects">Projects</h2>
-      <p lang="zh-Hans">以项目为入口，展示问题、方案、技术栈和维护状态。</p>
-      <a class="signal-link" href="/projects/">View all projects</a>
+      <p class="eyebrow">
+        <span data-lang="en">Selected Work</span>
+        <span data-lang="zh" lang="zh-Hans">精选项目</span>
+      </p>
+      <h2 id="featured-projects">
+        <span data-lang="en">Projects</span>
+        <span data-lang="zh" lang="zh-Hans">项目</span>
+      </h2>
+      <p data-lang="en">Projects show problems, solutions, stacks, and maintenance status.</p>
+      <p data-lang="zh" lang="zh-Hans">以项目为入口，展示问题、方案、技术栈和维护状态。</p>
+      <a class="signal-link" href="/projects/">
+        <span data-lang="en">View all projects</span>
+        <span data-lang="zh" lang="zh-Hans">查看全部项目</span>
+      </a>
     </div>
     <div class="grid">
-      {projects.map((project) => <ProjectCard project={project} />)}
+      {projects.map((project) => <ProjectCard project={project} headingLevel={3} />)}
     </div>
   </section>
 
   <section class="section section--split" aria-labelledby="featured-tools">
     <div class="section__heading">
-      <p class="eyebrow">Reusable Systems</p>
-      <h2 id="featured-tools">Tools</h2>
-      <p lang="zh-Hans">工具不是附属品，而是重复工作的压缩包。</p>
-      <a class="signal-link" href="/tools/">View all tools</a>
+      <p class="eyebrow">
+        <span data-lang="en">Reusable Systems</span>
+        <span data-lang="zh" lang="zh-Hans">可复用系统</span>
+      </p>
+      <h2 id="featured-tools">
+        <span data-lang="en">Tools</span>
+        <span data-lang="zh" lang="zh-Hans">工具</span>
+      </h2>
+      <p data-lang="en">Tools compress repeatable work into inspectable workflows.</p>
+      <p data-lang="zh" lang="zh-Hans">工具不是附属品，而是重复工作的压缩包。</p>
+      <a class="signal-link" href="/tools/">
+        <span data-lang="en">View all tools</span>
+        <span data-lang="zh" lang="zh-Hans">查看全部工具</span>
+      </a>
     </div>
     <div class="grid">
-      {tools.map((tool) => <ToolCard tool={tool} />)}
+      {tools.map((tool) => <ToolCard tool={tool} headingLevel={3} />)}
     </div>
   </section>
 
   <section class="section section--split" aria-labelledby="latest-writing">
     <div class="section__heading">
-      <p class="eyebrow">Build Notes</p>
-      <h2 id="latest-writing">Writing</h2>
-      <p lang="zh-Hans">记录决策、验证和系统演化，不只记录结果。</p>
-      <a class="signal-link" href="/writing/">Read all writing</a>
+      <p class="eyebrow">
+        <span data-lang="en">Build Notes</span>
+        <span data-lang="zh" lang="zh-Hans">构建记录</span>
+      </p>
+      <h2 id="latest-writing">
+        <span data-lang="en">Writing</span>
+        <span data-lang="zh" lang="zh-Hans">文章</span>
+      </h2>
+      <p data-lang="en">Notes record decisions, verification, and system evolution.</p>
+      <p data-lang="zh" lang="zh-Hans">记录决策、验证和系统演化，不只记录结果。</p>
+      <a class="signal-link" href="/writing/">
+        <span data-lang="en">Read all writing</span>
+        <span data-lang="zh" lang="zh-Hans">阅读全部文章</span>
+      </a>
     </div>
     <div class="grid">
-      {writing.map((post) => <WritingCard post={post} />)}
+      {writing.map((post) => <WritingCard post={post} headingLevel={3} />)}
     </div>
   </section>
 
   <section class="section" aria-labelledby="github-trace">
     <div class="section__heading section__heading--inline">
-      <p class="eyebrow">Public Repository Surface</p>
-      <h2 id="github-trace">GitHub trace</h2>
+      <p class="eyebrow">
+        <span data-lang="en">Public Repository Surface</span>
+        <span data-lang="zh" lang="zh-Hans">公开仓库入口</span>
+      </p>
+      <h2 id="github-trace">
+        <span data-lang="en">GitHub trace</span>
+        <span data-lang="zh" lang="zh-Hans">GitHub 痕迹</span>
+      </h2>
     </div>
     <GitHubPanel />
   </section>
@@ -76,53 +267,381 @@ const writing = (await getPublishedWriting()).slice(0, 3);
 
 <style>
   .hero {
-    align-items: end;
+    align-items: center;
     display: grid;
     gap: var(--space-2xl);
-    grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.32fr);
-    min-height: min(48rem, calc(100dvh - 6rem));
-    padding-bottom: var(--space-4xl);
-    padding-top: var(--space-5xl);
+    grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.62fr);
+    min-height: min(42rem, calc(100dvh - 4.25rem));
+    padding-bottom: var(--space-3xl);
+    padding-top: var(--space-4xl);
   }
 
-  .hero h1 {
-    font-size: 7.6rem;
-    line-height: 0.92;
-    max-width: 12ch;
+  .hero::before {
+    background:
+      linear-gradient(90deg, var(--color-accent), var(--color-spark), var(--color-signal));
+    content: "";
+    height: 0.45rem;
+    left: var(--space-lg);
+    max-width: calc(100% - (var(--space-lg) * 2));
+    position: absolute;
+    top: var(--space-2xl);
+    width: 24rem;
+  }
+
+  .hero__copy {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .hero__tag {
+    color: var(--color-accent-ink);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 900;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .hero :global(h1) {
+    font-size: clamp(3.9rem, 7vw, 6.2rem);
+    line-height: 0.9;
+    max-width: 10.5ch;
+  }
+
+  :global(html[data-locale="zh"]) .hero :global(h1) {
+    font-size: clamp(2.85rem, 5vw, 4.25rem);
+    line-height: 1.06;
+    max-width: min(100%, 11em);
+    overflow-wrap: normal;
+    text-wrap: auto;
+    word-break: keep-all;
+  }
+
+  .hero__actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .hero__primary,
+  .hero__secondary {
+    align-items: center;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    font-weight: 900;
+    justify-content: center;
+    min-height: 3.15rem;
+    padding: 0.85rem var(--space-lg);
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .hero__primary {
+    background: var(--color-ink);
+    border: var(--border-width) solid var(--color-ink);
+    color: var(--color-canvas);
+    box-shadow: 0 14px 36px color-mix(in oklch, var(--color-accent), transparent 72%);
+  }
+
+  .hero__secondary {
+    background: color-mix(in oklch, var(--color-surface-raised), transparent 18%);
+    border: var(--border-width) solid var(--color-border-strong);
+    color: var(--color-ink);
+  }
+
+  .hero__primary:hover,
+  .hero__secondary:hover {
+    transform: translate3d(0, -2px, 0);
   }
 
   .hero__console {
-    background: var(--color-ink);
-    border: var(--border-width) solid var(--color-signal);
+    --console-muted: oklch(76% 0.024 84);
+    --console-panel: oklch(23% 0.028 70 / 78%);
+    --console-rule: oklch(92% 0.018 86 / 24%);
+    --console-text: oklch(96% 0.018 86);
+
+    background:
+      linear-gradient(145deg, oklch(17% 0.026 70), oklch(12.5% 0.028 70));
+    border: var(--border-width) solid color-mix(in oklch, var(--color-signal), transparent 28%);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-command);
-    color: var(--color-canvas);
+    color: var(--console-text);
+    display: grid;
+    gap: var(--space-lg);
+    min-height: 33rem;
+    overflow: hidden;
+    padding: var(--space-lg);
+    position: relative;
+  }
+
+  .hero__console::before,
+  .hero__console::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .hero__console::before {
+    background-image:
+      linear-gradient(var(--console-rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--console-rule) 1px, transparent 1px);
+    background-size: 2rem 2rem;
+    inset: 0;
+    opacity: 0.44;
+  }
+
+  .hero__console::after {
+    background: linear-gradient(180deg, transparent, color-mix(in oklch, var(--color-signal), transparent 82%), transparent);
+    height: 34%;
+    inset-inline: 0;
+    top: -34%;
+    animation: scanline 4.8s var(--ease-expo) infinite;
+  }
+
+  .hero__visual {
+    align-self: stretch;
+    border: var(--border-width) solid color-mix(in oklch, var(--console-text), transparent 70%);
+    border-radius: var(--radius-md);
+    margin: 0;
+    min-height: 12rem;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero__visual img {
+    aspect-ratio: 3 / 2;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .hero__trigger {
+    background: var(--console-panel);
+    border: var(--border-width) solid color-mix(in oklch, var(--color-signal), transparent 36%);
+    border-radius: var(--radius-md);
+    color: var(--console-text);
     cursor: pointer;
     display: grid;
     font-family: var(--font-mono);
     gap: var(--space-sm);
+    padding: var(--space-md);
+    position: relative;
     text-align: left;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+    z-index: 1;
+  }
+
+  .hero__trigger:hover {
+    border-color: var(--color-accent);
+    transform: translate3d(0, -3px, 0);
+  }
+
+  .hero__trigger span,
+  .hero__trigger small {
+    color: var(--console-muted);
+    font-size: var(--step--1);
+  }
+
+  .hero__trigger strong {
+    color: var(--color-signal);
+    font-size: var(--step-1);
+    overflow-wrap: anywhere;
+  }
+
+  .hero__signals {
+    display: grid;
+    gap: var(--space-xs);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero__signals span {
+    border-top: var(--border-width) solid var(--console-rule);
+    display: grid;
+    gap: var(--space-2xs);
+    padding-top: var(--space-sm);
+  }
+
+  .hero__signals strong {
+    color: var(--color-spark);
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1;
+  }
+
+  .hero__signals small {
+    color: var(--console-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    line-height: 1.35;
+  }
+
+  .ability-band {
+    display: grid;
+    gap: var(--space-xl);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    padding-top: var(--space-xl);
+  }
+
+  .ability-band__heading {
+    border-top: 0.45rem solid var(--color-ink);
+    padding-top: var(--space-lg);
+  }
+
+  .ability-band__heading h2 {
+    font-size: var(--step-3);
+  }
+
+  .ability-grid {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .ability-card {
+    background:
+      linear-gradient(100deg, color-mix(in oklch, var(--color-surface-raised), transparent 2%), color-mix(in oklch, var(--color-spark-soft), transparent 18%));
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    display: grid;
+    gap: var(--space-sm);
+    grid-template-columns: 4rem minmax(0, 1fr);
     padding: var(--space-lg);
     transition:
       border-color var(--duration-fast) var(--ease-out),
       transform var(--duration-fast) var(--ease-out);
   }
 
-  .hero__console:hover {
+  .ability-card:hover {
     border-color: var(--color-accent);
-    transform: translate3d(0, -3px, 0);
+    transform: translate3d(0.35rem, 0, 0);
   }
 
-  .hero__console span,
-  .hero__console small {
-    color: color-mix(in oklch, var(--color-canvas), transparent 28%);
-    font-size: var(--step--1);
-  }
-
-  .hero__console strong {
-    color: var(--color-signal-soft);
+  .ability-card__index {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
     font-size: var(--step-1);
-    overflow-wrap: anywhere;
+    font-weight: 900;
+    grid-row: span 2;
+  }
+
+  .ability-card h3 {
+    font-family: var(--font-sans);
+    font-size: var(--step-1);
+    font-weight: 900;
+  }
+
+  .ability-card p {
+    margin: 0;
+  }
+
+  .project-slots {
+    display: grid;
+    gap: var(--space-xl);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .project-slots__intro {
+    background: var(--color-ink);
+    border-radius: var(--radius-lg);
+    color: var(--color-canvas);
+    overflow: hidden;
+    padding: var(--space-xl);
+    position: relative;
+  }
+
+  .project-slots__intro::after {
+    background:
+      linear-gradient(90deg, var(--color-accent), var(--color-spark), var(--color-signal));
+    bottom: 0;
+    content: "";
+    height: 0.45rem;
+    inset-inline: 0;
+    position: absolute;
+  }
+
+  .project-slots__intro .eyebrow,
+  .project-slots__intro h2,
+  .project-slots__intro p {
+    color: inherit;
+  }
+
+  .project-slots__intro p:not(.eyebrow) {
+    color: color-mix(in oklch, var(--color-canvas), transparent 24%);
+    margin: var(--space-md) 0 0;
+  }
+
+  .slot-track {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .slot-card {
+    background:
+      linear-gradient(135deg, color-mix(in oklch, var(--color-surface-raised), transparent 0%), color-mix(in oklch, var(--color-signal-soft), transparent 26%));
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    display: grid;
+    gap: var(--space-md);
+    grid-template-columns: 4rem minmax(0, 1fr);
+    min-height: 9rem;
+    padding: var(--space-lg);
+    position: relative;
+  }
+
+  .slot-card:nth-child(2) {
+    margin-left: var(--space-xl);
+  }
+
+  .slot-card:nth-child(3) {
+    margin-left: calc(var(--space-xl) * 2);
+  }
+
+  .slot-card__code {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--step-2);
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .slot-card h3 {
+    font-family: var(--font-sans);
+    font-weight: 900;
+  }
+
+  .slot-card p {
+    grid-column: 2;
+    margin: 0;
+  }
+
+  .slot-card ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    grid-column: 2;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .slot-card li {
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 800;
+    min-height: 2rem;
+    padding: var(--space-2xs) var(--space-xs);
   }
 
   .section--split {
@@ -153,11 +672,13 @@ const writing = (await getPublishedWriting()).slice(0, 3);
 
   @media (max-width: 56rem) {
     .hero,
+    .ability-band,
+    .project-slots,
     .section--split {
       grid-template-columns: 1fr;
     }
 
-    .hero h1 {
+    .hero :global(h1) {
       max-width: 12ch;
     }
 
@@ -167,27 +688,76 @@ const writing = (await getPublishedWriting()).slice(0, 3);
 
     .hero {
       min-height: auto;
-      padding-top: var(--space-4xl);
+      padding-top: var(--space-3xl);
     }
 
-    .hero h1 {
-      font-size: 4.25rem;
+    .hero :global(h1) {
+      font-size: clamp(3.2rem, 12vw, 4.25rem);
+    }
+
+    :global(html[data-locale="zh"]) .hero :global(h1) {
+      font-size: clamp(2.65rem, 10vw, 3.2rem);
+      max-width: 100%;
+    }
+
+    .hero__console {
+      min-height: 28rem;
+    }
+
+    .slot-card,
+    .slot-card:nth-child(2),
+    .slot-card:nth-child(3) {
+      margin-left: 0;
     }
   }
 
   @media (max-width: 28rem) {
-    .hero h1 {
+    .hero :global(h1) {
       font-size: 3.45rem;
+    }
+
+    :global(html[data-locale="zh"]) .hero :global(h1) {
+      font-size: clamp(2.5rem, 10vw, 2.85rem);
+    }
+
+    .hero__signals,
+    .ability-card,
+    .slot-card {
+      grid-template-columns: 1fr;
+    }
+
+    .slot-card p,
+    .slot-card ul {
+      grid-column: auto;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero__console {
+    .hero__primary,
+    .hero__secondary,
+    .hero__trigger,
+    .ability-card,
+    .hero__console::after {
+      animation: none;
       transition: none;
     }
 
-    .hero__console:hover {
+    .hero__primary:hover,
+    .hero__secondary:hover,
+    .hero__trigger:hover,
+    .ability-card:hover {
       transform: none;
+    }
+  }
+
+  @keyframes scanline {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+
+    48%,
+    100% {
+      transform: translate3d(0, 390%, 0);
     }
   }
 </style>

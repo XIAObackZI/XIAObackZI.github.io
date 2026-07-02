@@ -8,10 +8,11 @@ type FilterItem = {
 
 type Props = {
   label: string;
+  labelZh?: string;
   items: Array<string | FilterItem>;
 };
 
-const { label, items } = Astro.props;
+const { label, labelZh, items } = Astro.props;
 
 const normalizedItems = items.map((item) =>
   typeof item === 'string'
@@ -22,8 +23,11 @@ const normalizedItems = items.map((item) =>
 
 {
   normalizedItems.length > 0 && (
-    <nav class="filter-bar" aria-label={label}>
-      <span class="filter-bar__label">{label}</span>
+    <nav class="filter-bar" aria-label={labelZh ? `${label} / ${labelZh}` : label}>
+      <span class="filter-bar__label">
+        <span data-lang={labelZh ? 'en' : undefined}>{label}</span>
+        {labelZh && <span data-lang="zh" lang="zh-Hans">{labelZh}</span>}
+      </span>
       <ul class="filter-bar__list">
         {normalizedItems.map((item) => (
           <li>

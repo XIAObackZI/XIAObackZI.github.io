@@ -4,17 +4,20 @@ import TagList from '../content/TagList.astro';
 
 type Props = {
   project: ProjectEntry;
+  headingLevel?: 2 | 3;
 };
 
-const { project } = Astro.props;
+const { project, headingLevel = 2 } = Astro.props;
+const HeadingTag = `h${headingLevel}` as 'h2' | 'h3';
 const projectHref = `/projects/${project.slug}/`;
 const links = [
-  project.data.demoUrl ? { href: project.data.demoUrl, label: 'Demo' } : null,
-  project.data.repoUrl ? { href: project.data.repoUrl, label: 'Repo' } : null
-].filter(Boolean) as Array<{ href: string; label: string }>;
+  project.data.demoUrl ? { href: project.data.demoUrl, label: 'Demo', labelZh: '演示' } : null,
+  project.data.repoUrl ? { href: project.data.repoUrl, label: 'Repo', labelZh: '仓库' } : null
+].filter(Boolean) as Array<{ href: string; label: string; labelZh: string }>;
 ---
 
 <article class="project-card">
+  <span class="project-card__signal" aria-hidden="true"></span>
   <div class="project-card__meta" aria-label="Project metadata">
     <span>{project.data.status}</span>
     <span>{project.data.type}</span>
@@ -22,9 +25,9 @@ const links = [
   </div>
 
   <div class="project-card__body">
-    <h2 class="project-card__title">
+    <HeadingTag class="project-card__title">
       <a href={projectHref}>{project.data.title}</a>
-    </h2>
+    </HeadingTag>
     <p>{project.data.summary}</p>
   </div>
 
@@ -34,7 +37,10 @@ const links = [
     links.length > 0 && (
       <nav class="project-card__links" aria-label={`${project.data.title} links`}>
         {links.map((link) => (
-          <a href={link.href}>{link.label}</a>
+          <a href={link.href}>
+            <span data-lang="en">{link.label}</span>
+            <span data-lang="zh" lang="zh-Hans">{link.labelZh}</span>
+          </a>
         ))}
       </nav>
     )
@@ -44,15 +50,16 @@ const links = [
 <style>
   .project-card {
     background:
-      linear-gradient(145deg, var(--color-surface-raised), var(--color-surface));
+      linear-gradient(145deg, color-mix(in oklch, var(--color-surface-raised), transparent 0%), color-mix(in oklch, var(--color-surface), transparent 4%));
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-raised);
     display: flex;
     flex-direction: column;
     min-height: 100%;
-    padding: var(--space-lg);
+    padding: calc(var(--space-lg) + var(--space-xs)) var(--space-lg) var(--space-lg);
     position: relative;
+    overflow: hidden;
     transition:
       border-color var(--duration-fast) var(--ease-out),
       box-shadow var(--duration-fast) var(--ease-out),
@@ -63,6 +70,14 @@ const links = [
     border-color: var(--color-accent);
     box-shadow: var(--shadow-panel);
     transform: translate3d(0, -4px, 0);
+  }
+
+  .project-card__signal {
+    background:
+      linear-gradient(90deg, var(--color-accent), var(--color-spark) 42%, var(--color-signal));
+    height: 0.34rem;
+    inset: 0 0 auto;
+    position: absolute;
   }
 
   .project-card__meta {

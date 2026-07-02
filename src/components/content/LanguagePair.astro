@@ -24,17 +24,22 @@ const {
   {eyebrow && <p class="eyebrow">{eyebrow}</p>}
   {
     level === 1 ? (
-      <h1>{title}</h1>
+      <h1>
+        <span data-lang={titleZh ? 'en' : undefined}>{title}</span>
+        {titleZh && <span class="language-pair__title-zh" data-lang="zh" lang="zh-Hans">{titleZh}</span>}
+      </h1>
     ) : (
-      <h2>{title}</h2>
+      <h2>
+        <span data-lang={titleZh ? 'en' : undefined}>{title}</span>
+        {titleZh && <span class="language-pair__title-zh" data-lang="zh" lang="zh-Hans">{titleZh}</span>}
+      </h2>
     )
   }
-  {titleZh && <p class="language-pair__zh" lang="zh-Hans">{titleZh}</p>}
   {
     (body || bodyZh) && (
       <div class="language-pair__body">
-        {body && <p>{body}</p>}
-        {bodyZh && <p lang="zh-Hans">{bodyZh}</p>}
+        {body && <p data-lang={bodyZh ? 'en' : undefined}>{body}</p>}
+        {bodyZh && <p data-lang="zh" lang="zh-Hans">{bodyZh}</p>}
       </div>
     )
   }
@@ -53,13 +58,10 @@ const {
     max-width: 58rem;
   }
 
-  .language-pair__zh {
+  .language-pair__title-zh {
     color: var(--color-accent-ink);
     font-family: var(--font-sans);
-    font-size: var(--step-1);
-    font-weight: 800;
-    line-height: 1.45;
-    margin: 0;
+    white-space: pre-line;
   }
 
   .language-pair > h1,

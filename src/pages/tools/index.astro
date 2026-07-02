@@ -21,7 +21,7 @@ const purposes = [...new Set(tools.flatMap((tool) => tool.data.purpose))].map((p
       body="Utilities, workflows, and reusable systems with clear inputs and outputs."
       bodyZh="把重复动作压缩成工具，把输入输出和适用场景写清楚。"
     />
-    <FilterBar label="Purposes" items={purposes} />
+    <FilterBar label="Purposes" labelZh="用途" items={purposes} />
     <div class="grid">
       {tools.map((tool) => <ToolCard tool={tool} />)}
     </div>

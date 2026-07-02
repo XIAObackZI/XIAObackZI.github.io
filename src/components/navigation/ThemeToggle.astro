@@ -1,0 +1,308 @@
+<label class="theme-toggle" title="切换主题 / Toggle theme">
+  <input
+    class="theme-toggle__input"
+    type="checkbox"
+    data-theme-toggle
+    role="switch"
+    aria-label="切换深色主题 / Toggle dark theme"
+    aria-checked="false"
+  />
+  <span class="theme-toggle__slider" aria-hidden="true">
+    <span class="theme-toggle__cosmos"></span>
+    <span class="theme-toggle__energy"></span>
+    <span class="theme-toggle__energy"></span>
+    <span class="theme-toggle__energy"></span>
+    <span class="theme-toggle__orb">
+      <span class="theme-toggle__inner"></span>
+      <span class="theme-toggle__ring"></span>
+    </span>
+    <span class="theme-toggle__particles">
+      <span class="theme-toggle__particle" style="--tx: 11px; --ty: -13px"></span>
+      <span class="theme-toggle__particle" style="--tx: 18px; --ty: 1px"></span>
+      <span class="theme-toggle__particle" style="--tx: 8px; --ty: 14px"></span>
+      <span class="theme-toggle__particle" style="--tx: -8px; --ty: 13px"></span>
+      <span class="theme-toggle__particle" style="--tx: -16px; --ty: -2px"></span>
+      <span class="theme-toggle__particle" style="--tx: -8px; --ty: -14px"></span>
+    </span>
+  </span>
+</label>
+
+<style>
+  .theme-toggle {
+    display: inline-block;
+    flex: 0 0 auto;
+    height: 2.75rem;
+    perspective: 26rem;
+    position: relative;
+    transform-style: preserve-3d;
+    width: 5.35rem;
+  }
+
+  .theme-toggle__input {
+    cursor: pointer;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    position: absolute;
+    z-index: 3;
+  }
+
+  .theme-toggle__slider {
+    background:
+      linear-gradient(135deg, color-mix(in oklch, var(--color-surface-raised), transparent 0%), color-mix(in oklch, var(--color-spark-soft), transparent 18%));
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: 999px;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklch, var(--color-canvas), transparent 64%),
+      0 0.65rem 1.4rem color-mix(in oklch, var(--color-ink), transparent 88%);
+    inset: 0;
+    overflow: hidden;
+    position: absolute;
+    transform-style: preserve-3d;
+    transition:
+      background var(--duration-base) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .theme-toggle__cosmos {
+    background:
+      radial-gradient(1px 1px at 12% 24%, color-mix(in oklch, var(--color-canvas), transparent 16%) 100%, transparent),
+      radial-gradient(1px 1px at 28% 42%, color-mix(in oklch, var(--color-canvas), transparent 16%) 100%, transparent),
+      radial-gradient(2px 2px at 46% 22%, color-mix(in oklch, var(--color-canvas), transparent 20%) 100%, transparent),
+      radial-gradient(1px 1px at 64% 68%, color-mix(in oklch, var(--color-canvas), transparent 18%) 100%, transparent),
+      radial-gradient(2px 2px at 82% 38%, color-mix(in oklch, var(--color-canvas), transparent 18%) 100%, transparent);
+    background-size: 160% 160%;
+    inset: 0;
+    opacity: 0;
+    position: absolute;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  .theme-toggle__orb {
+    background: linear-gradient(145deg, var(--color-accent), var(--color-spark));
+    border-radius: 999px;
+    bottom: 0.28rem;
+    box-shadow: 0 0.45rem 1.1rem color-mix(in oklch, var(--color-accent), transparent 68%);
+    height: 2.18rem;
+    left: 0.28rem;
+    position: absolute;
+    transform-style: preserve-3d;
+    transition:
+      background var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      transform var(--duration-base) var(--ease-expo);
+    width: 2.18rem;
+    z-index: 2;
+  }
+
+  .theme-toggle__inner {
+    background: linear-gradient(145deg, var(--color-canvas), var(--color-surface));
+    border-radius: inherit;
+    inset: 0.28rem;
+    overflow: hidden;
+    position: absolute;
+    transition:
+      background var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+  }
+
+  .theme-toggle__inner::before {
+    animation: themePattern 9s linear infinite;
+    background:
+      repeating-conic-gradient(
+        from 0deg,
+        transparent 0deg 12deg,
+        color-mix(in oklch, var(--color-ink), transparent 88%) 12deg 20deg,
+        transparent 20deg 34deg
+      );
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+
+  .theme-toggle__ring {
+    border: 1px solid color-mix(in oklch, var(--color-canvas), transparent 56%);
+    border-radius: inherit;
+    inset: -0.18rem;
+    position: absolute;
+    transition: border-color var(--duration-base) var(--ease-out);
+  }
+
+  .theme-toggle__energy {
+    background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--color-signal), transparent 36%), transparent);
+    height: 1px;
+    opacity: 0;
+    position: absolute;
+    transform-origin: left;
+    transition: opacity var(--duration-fast) var(--ease-out);
+    width: 100%;
+  }
+
+  .theme-toggle__energy:nth-child(2) {
+    top: 28%;
+    transform: rotate(14deg);
+  }
+
+  .theme-toggle__energy:nth-child(3) {
+    top: 50%;
+  }
+
+  .theme-toggle__energy:nth-child(4) {
+    top: 72%;
+    transform: rotate(-14deg);
+  }
+
+  .theme-toggle__particles {
+    inset: 0;
+    position: absolute;
+  }
+
+  .theme-toggle__particle {
+    background: var(--color-signal);
+    border-radius: 999px;
+    height: 0.22rem;
+    left: 66%;
+    opacity: 0;
+    position: absolute;
+    top: 50%;
+    width: 0.22rem;
+  }
+
+  .theme-toggle__input:checked + .theme-toggle__slider {
+    background:
+      linear-gradient(135deg, color-mix(in oklch, var(--color-ink), transparent 2%), color-mix(in oklch, var(--color-surface-ink), var(--color-signal) 14%));
+    border-color: color-mix(in oklch, var(--color-signal), transparent 14%);
+  }
+
+  .theme-toggle__input:checked + .theme-toggle__slider .theme-toggle__cosmos {
+    animation: themeCosmos 18s linear infinite;
+    opacity: 0.68;
+  }
+
+  .theme-toggle__input:checked + .theme-toggle__slider .theme-toggle__orb {
+    background: linear-gradient(145deg, var(--color-signal), var(--color-spark));
+    box-shadow:
+      0 0 1rem color-mix(in oklch, var(--color-signal), transparent 48%),
+      0 0 2rem color-mix(in oklch, var(--color-signal), transparent 68%);
+    transform: translate3d(2.6rem, 0, 0) rotate(1turn);
+  }
+
+  .theme-toggle__input:checked + .theme-toggle__slider .theme-toggle__inner {
+    background: linear-gradient(145deg, var(--color-signal-soft), var(--color-signal));
+    transform: scale(0.88);
+  }
+
+  .theme-toggle__input:checked + .theme-toggle__slider .theme-toggle__ring {
+    animation: themeRingPulse 2s var(--ease-out) infinite;
+    border-color: color-mix(in oklch, var(--color-signal), transparent 42%);
+  }
+
+  .theme-toggle__input:checked + .theme-toggle__slider .theme-toggle__energy {
+    animation: themeEnergy 1.9s linear infinite;
+    opacity: 1;
+  }
+
+  .theme-toggle__input:checked + .theme-toggle__slider .theme-toggle__particle {
+    animation: themeParticle 1.3s var(--ease-out) infinite;
+  }
+
+  .theme-toggle__particle:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  .theme-toggle__particle:nth-child(3) {
+    animation-delay: 0.24s;
+  }
+
+  .theme-toggle__particle:nth-child(4) {
+    animation-delay: 0.36s;
+  }
+
+  .theme-toggle__particle:nth-child(5) {
+    animation-delay: 0.48s;
+  }
+
+  .theme-toggle__particle:nth-child(6) {
+    animation-delay: 0.6s;
+  }
+
+  .theme-toggle:hover .theme-toggle__slider {
+    transform: rotateX(7deg) rotateY(-8deg);
+  }
+
+  .theme-toggle:hover .theme-toggle__orb {
+    filter: brightness(1.08);
+  }
+
+  .theme-toggle__input:focus-visible + .theme-toggle__slider {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+
+  @keyframes themeRingPulse {
+    50% {
+      opacity: 0.62;
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes themePattern {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @keyframes themeEnergy {
+    0% {
+      opacity: 0;
+      transform: scaleX(0) translateX(0);
+    }
+
+    50% {
+      opacity: 1;
+      transform: scaleX(1) translateX(36%);
+    }
+
+    100% {
+      opacity: 0;
+      transform: scaleX(0) translateX(100%);
+    }
+  }
+
+  @keyframes themeParticle {
+    0% {
+      opacity: 0.9;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--tx), var(--ty), 0) scale(0);
+    }
+  }
+
+  @keyframes themeCosmos {
+    to {
+      background-position: 160% 160%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .theme-toggle,
+    .theme-toggle * {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .theme-toggle:hover .theme-toggle__slider,
+    .theme-toggle:hover .theme-toggle__orb {
+      filter: none;
+      transform: none;
+    }
+
+    .theme-toggle__input:checked + .theme-toggle__slider .theme-toggle__orb {
+      transform: translate3d(2.6rem, 0, 0);
+    }
+  }
+</style>

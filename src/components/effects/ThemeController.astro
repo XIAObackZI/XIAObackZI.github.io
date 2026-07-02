@@ -1,0 +1,75 @@
+<script>
+  (() => {
+    const themeWindow = window as Window & { __aaaThemeInstalled?: boolean };
+    if (themeWindow.__aaaThemeInstalled) return;
+    themeWindow.__aaaThemeInstalled = true;
+
+    const storageKey = 'aaa-theme';
+    const root = document.documentElement;
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function normalizeTheme(value: string | null) {
+      return value === 'dark' || value === 'light' ? value : null;
+    }
+
+    function readStoredTheme() {
+      try {
+        return normalizeTheme(window.localStorage.getItem(storageKey));
+      } catch {
+        return null;
+      }
+    }
+
+    function writeStoredTheme(theme: string) {
+      try {
+        window.localStorage.setItem(storageKey, theme);
+      } catch {
+        // Storage can be unavailable in private or locked-down contexts.
+      }
+    }
+
+    function resolveTheme() {
+      return readStoredTheme() ?? (mediaQuery.matches ? 'dark' : 'light');
+    }
+
+    function syncMetaTheme(theme: string) {
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (!meta) return;
+      meta.setAttribute('content', theme === 'dark' ? '#17120f' : '#f4edde');
+    }
+
+    function syncControls(theme: string) {
+      for (const control of document.querySelectorAll<HTMLInputElement>('[data-theme-toggle]')) {
+        control.checked = theme === 'dark';
+        control.setAttribute('aria-checked', theme === 'dark' ? 'true' : 'false');
+      }
+    }
+
+    function applyTheme(theme: string, { persist = false }: { persist?: boolean } = {}) {
+      const safeTheme = normalizeTheme(theme) ?? 'light';
+      root.dataset.theme = safeTheme;
+      root.style.colorScheme = safeTheme;
+      syncControls(safeTheme);
+      syncMetaTheme(safeTheme);
+      if (persist) writeStoredTheme(safeTheme);
+    }
+
+    document.addEventListener('change', (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLInputElement)) return;
+      if (!target.matches('[data-theme-toggle]')) return;
+      applyTheme(target.checked ? 'dark' : 'light', { persist: true });
+    });
+
+    mediaQuery.addEventListener('change', () => {
+      if (readStoredTheme()) return;
+      applyTheme(resolveTheme());
+    });
+
+    document.addEventListener('astro:page-load', () => {
+      applyTheme(resolveTheme());
+    });
+
+    applyTheme(resolveTheme());
+  })();
+</script>

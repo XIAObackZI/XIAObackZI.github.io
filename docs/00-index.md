@@ -33,3 +33,5 @@
 ## UI
 
 - [UI Upgrade Design](superpowers/specs/2026-06-01-ui-upgrade-design.md)
+- [Browser Language Toggle Design](superpowers/specs/2026-06-04-browser-language-toggle-design.md)
+- [Browser Language Toggle Plan](superpowers/plans/2026-06-04-browser-language-toggle.md)

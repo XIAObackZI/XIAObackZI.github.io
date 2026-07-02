@@ -10,20 +10,132 @@ const types = [...new Set(projects.map((project) => project.data.type))].map((ty
   label: type,
   count: projects.filter((project) => project.data.type === type).length
 }));
+
+const reservedSlots = [
+  {
+    code: 'LOCAL-01',
+    title: 'AI psychology system',
+    titleZh: 'AI 心理评估系统',
+    summary: 'Private source is readable locally; public copy focuses on architecture, roles, and safety boundaries.',
+    summaryZh: '源码本地可读；公开文案聚焦架构、角色流程和安全边界。'
+  },
+  {
+    code: 'LOCAL-02',
+    title: 'Line corridor cleanup',
+    titleZh: '线路走廊清理系统',
+    summary: 'A multi-end delivery surface: backend, web console, mini program, deployment, and update scripts.',
+    summaryZh: '多端交付面：后端、Web 管理台、小程序、部署和更新脚本。'
+  },
+  {
+    code: 'LOCAL-03',
+    title: 'Camera easter egg lab',
+    titleZh: '摄像头彩蛋实验',
+    summary: 'A small interaction lab for camera APIs, AI-assisted detection, Canvas, and degraded modes.',
+    summaryZh: '小型交互实验：摄像头 API、AI 辅助识别、Canvas 和降级体验。'
+  }
+];
 ---
 
 <BaseLayout title="Projects - AAA" description="Project catalog for AAA.">
-  <section class="section">
+  <section class="section projects-page">
     <LanguagePair
       eyebrow="Project Catalog"
-      title="Projects"
-      titleZh="项目库"
-      body="Built systems, experiments, and active work with traceable context."
-      bodyZh="每个项目都保留状态、技术栈和可回溯的构建语境。"
+      title="A project catalog with room to grow."
+      titleZh="项目库先把位置留好，作品会陆续填进来。"
+      body="Published work appears first. Reserved slots show where future case studies will live, without needing the project details today."
+      bodyZh="已发布项目优先展示；未公开项目先预留案例位，不需要现在知道细节。"
     />
-    <FilterBar label="Types" items={types} />
+    <FilterBar label="Types" labelZh="类型" items={types} />
     <div class="grid">
       {projects.map((project) => <ProjectCard project={project} />)}
     </div>
+
+    <section class="reserved-catalog" aria-labelledby="reserved-catalog-title">
+      <div>
+        <p class="eyebrow">
+          <span data-lang="en">Reserved case-study slots</span>
+          <span data-lang="zh" lang="zh-Hans">预留案例位</span>
+        </p>
+        <h2 id="reserved-catalog-title">
+          <span data-lang="en">Local repositories are now mapped into public-facing case-study signals.</span>
+          <span data-lang="zh" lang="zh-Hans">本地仓库已经映射成可公开的案例信号。</span>
+        </h2>
+      </div>
+      <div class="reserved-catalog__grid">
+        {
+          reservedSlots.map((slot) => (
+            <article class="reserved-slot">
+              <span class="reserved-slot__code">{slot.code}</span>
+              <h3>
+                <span data-lang="en">{slot.title}</span>
+                <span data-lang="zh" lang="zh-Hans">{slot.titleZh}</span>
+              </h3>
+              <p data-lang="en">{slot.summary}</p>
+              <p data-lang="zh" lang="zh-Hans">{slot.summaryZh}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
   </section>
 </BaseLayout>
+
+<style>
+  .projects-page :global(.language-pair) {
+    max-width: 62rem;
+  }
+
+  .reserved-catalog {
+    border-top: var(--border-width) solid var(--color-border);
+    display: grid;
+    gap: var(--space-xl);
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    margin-top: var(--space-3xl);
+    padding-top: var(--space-2xl);
+  }
+
+  .reserved-catalog h2 {
+    font-size: var(--step-2);
+  }
+
+  .reserved-catalog__grid {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .reserved-slot {
+    background:
+      linear-gradient(130deg, color-mix(in oklch, var(--color-surface-raised), transparent 0%), color-mix(in oklch, var(--color-spark-soft), transparent 24%));
+    border: var(--border-width) dashed var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    display: grid;
+    gap: var(--space-sm);
+    grid-template-columns: 5rem minmax(0, 1fr);
+    min-height: 8rem;
+    padding: var(--space-lg);
+  }
+
+  .reserved-slot__code {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--step-1);
+    font-weight: 900;
+    grid-row: span 2;
+  }
+
+  .reserved-slot h3 {
+    font-family: var(--font-sans);
+    font-weight: 900;
+  }
+
+  .reserved-slot p {
+    margin: 0;
+  }
+
+  @media (max-width: 56rem) {
+    .reserved-catalog,
+    .reserved-slot {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,6 +1,8 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import AmbientEffects from '../components/effects/AmbientEffects.astro';
+import LocaleController from '../components/effects/LocaleController.astro';
+import ThemeController from '../components/effects/ThemeController.astro';
 import SiteFooter from '../components/navigation/SiteFooter.astro';
 import SiteHeader from '../components/navigation/SiteHeader.astro';
 import '../styles/global.css';
@@ -19,11 +21,25 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hans" data-locale="zh" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#f4edde" />
+    <script is:inline>
+      (() => {
+        try {
+          const stored = window.localStorage.getItem('aaa-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = stored === 'dark' || stored === 'light' ? stored : prefersDark ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={title} />
@@ -37,6 +53,8 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <AmbientEffects />
+    <LocaleController />
+    <ThemeController />
     <div class="page-shell">
       <SiteHeader />
       <main id="main-content" class="site-main" tabindex="-1">

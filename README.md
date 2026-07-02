@@ -24,6 +24,7 @@ npm run dev
 
 ```bash
 npm run check
+npm run check:locale
 npm run build
 npm run gc:report
 ```

@@ -1,0 +1,73 @@
+<script>
+  import {
+    LOCALE_STORAGE_KEY,
+    applyLocale,
+    normalizeLocale,
+    resolveInitialLocale
+  } from '../../lib/locale.mjs';
+
+  (() => {
+    const localeWindow = window as Window & { __aaaLocaleInstalled?: boolean };
+    if (localeWindow.__aaaLocaleInstalled) return;
+    localeWindow.__aaaLocaleInstalled = true;
+
+    const root = document.documentElement;
+
+    function readStoredLocale() {
+      try {
+        return window.localStorage.getItem(LOCALE_STORAGE_KEY);
+      } catch {
+        return null;
+      }
+    }
+
+    function writeStoredLocale(locale: string) {
+      try {
+        window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+      } catch {
+        // Storage can be unavailable in private or locked-down contexts.
+      }
+    }
+
+    function syncControls(locale: string) {
+      for (const control of document.querySelectorAll('[data-locale-option]')) {
+        const option = normalizeLocale(control.getAttribute('data-locale-option'));
+        control.setAttribute('aria-pressed', option === locale ? 'true' : 'false');
+      }
+    }
+
+    function setLocale(locale: string | null, { persist = false }: { persist?: boolean } = {}) {
+      const safeLocale = normalizeLocale(locale) ?? resolveInitialLocale();
+      applyLocale(root, safeLocale);
+      syncControls(safeLocale);
+      if (persist) writeStoredLocale(safeLocale);
+    }
+
+    function resolveFromEnvironment() {
+      return resolveInitialLocale({
+        stored: readStoredLocale(),
+        navigatorLanguages: Array.from(navigator.languages),
+        navigatorLanguage: navigator.language
+      });
+    }
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const control = target.closest('[data-locale-option]');
+      if (!control) return;
+
+      const locale = normalizeLocale(control.getAttribute('data-locale-option'));
+      if (!locale) return;
+
+      setLocale(locale, { persist: true });
+    });
+
+    document.addEventListener('astro:page-load', () => {
+      setLocale(resolveFromEnvironment());
+    });
+
+    setLocale(resolveFromEnvironment());
+  })();
+</script>

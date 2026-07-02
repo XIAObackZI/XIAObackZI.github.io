@@ -11,18 +11,44 @@ const repos = [
   { name: 'FItst-desktop', kind: 'vue desktop' },
   { name: 'cthxhywy', kind: 'javascript' }
 ];
+
+const localSignals = [
+  { name: 'AI psych system', kind: 'React / FastAPI / Tauri' },
+  { name: 'Line corridor cleanup', kind: 'Vue / UniApp / Docker' },
+  { name: 'Camera easter egg lab', kind: 'Vue / Vite / MediaPipe' }
+];
 ---
 
 <aside class="github-panel" aria-labelledby="github-panel-title">
+  <div class="github-panel__meter" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
   <div class="github-panel__heading">
-    <p class="eyebrow">GitHub / Public trace</p>
+    <p class="eyebrow">
+      <span data-lang="en">GitHub / Public trace</span>
+      <span data-lang="zh" lang="zh-Hans">GitHub / 公开痕迹</span>
+    </p>
     <h2 id="github-panel-title">XIAObackZI</h2>
-    <p lang="zh-Hans">公开仓库作为可见入口；隐藏项目不影响站点结构。</p>
+    <p data-lang="en">Public repositories act as visible entry points; local private work is summarized as capability signals.</p>
+    <p data-lang="zh" lang="zh-Hans">公开仓库作为可见入口；本地私有项目会整理成能力信号。</p>
   </div>
 
   <div class="github-panel__stats" aria-label="GitHub public summary">
-    <span><strong>10</strong> public repos</span>
-    <span><strong>Le C</strong> profile name</span>
+    <span>
+      <strong>10</strong>
+      <span data-lang="en">public repos</span>
+      <span data-lang="zh" lang="zh-Hans">公开仓库</span>
+    </span>
+    <span>
+      <strong>3</strong>
+      <span data-lang="en">local private signals</span>
+      <span data-lang="zh" lang="zh-Hans">本地私有信号</span>
+    </span>
+    <span>
+      <strong>Le C</strong>
+      <span data-lang="en">profile name</span>
+      <span data-lang="zh" lang="zh-Hans">资料名称</span>
+    </span>
   </div>
 
   <ul class="github-panel__repos" aria-label="Visible public repositories">
@@ -38,17 +64,60 @@ const repos = [
     }
   </ul>
 
+  <div class="github-panel__local" aria-label="Local private project signals">
+    {
+      localSignals.map((signal) => (
+        <span>
+          <strong>{signal.name}</strong>
+          <small>{signal.kind}</small>
+        </span>
+      ))
+    }
+  </div>
+
   <a class="signal-link" href="https://github.com/XIAObackZI" target="_blank" rel="noreferrer">
-    Open GitHub profile
+    <span data-lang="en">Open GitHub profile</span>
+    <span data-lang="zh" lang="zh-Hans">打开 GitHub 主页</span>
   </a>
 </aside>
 
 <style>
   .github-panel {
-    border-block: var(--border-width) solid var(--color-border);
+    background:
+      linear-gradient(145deg, color-mix(in oklch, var(--color-surface-raised), transparent 2%), color-mix(in oklch, var(--color-signal-soft), transparent 28%));
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-raised);
     display: grid;
     gap: var(--space-lg);
-    padding-block: var(--space-2xl);
+    overflow: hidden;
+    padding: var(--space-xl);
+  }
+
+  .github-panel__meter {
+    display: grid;
+    gap: var(--space-xs);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .github-panel__meter span {
+    background: var(--color-border);
+    border-radius: var(--radius-sm);
+    height: 0.42rem;
+  }
+
+  .github-panel__meter span:nth-child(1),
+  .github-panel__meter span:nth-child(4) {
+    background: var(--color-accent);
+  }
+
+  .github-panel__meter span:nth-child(2),
+  .github-panel__meter span:nth-child(5) {
+    background: var(--color-signal);
+  }
+
+  .github-panel__meter span:nth-child(3) {
+    background: var(--color-spark);
   }
 
   .github-panel__heading {
@@ -91,8 +160,38 @@ const repos = [
     padding: 0;
   }
 
+  .github-panel__local {
+    display: grid;
+    gap: var(--space-xs);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+
+  .github-panel__local span {
+    background: color-mix(in oklch, var(--color-surface), transparent 18%);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    display: grid;
+    gap: var(--space-2xs);
+    min-height: 4.25rem;
+    padding: var(--space-sm);
+  }
+
+  .github-panel__local strong {
+    color: var(--color-ink);
+    font-size: var(--step--1);
+    line-height: 1.35;
+  }
+
+  .github-panel__local small {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    line-height: 1.35;
+  }
+
   .github-panel__repos li {
-    border-bottom: var(--border-width) solid var(--color-border);
+    border: var(--border-width) solid var(--color-border);
+    margin: -1px 0 0 -1px;
   }
 
   .github-panel__repos a {
@@ -108,7 +207,7 @@ const repos = [
   }
 
   .github-panel__repos a:hover {
-    background: var(--color-signal-soft);
+    background: color-mix(in oklch, var(--color-signal-soft), transparent 16%);
     transform: translate3d(0, -2px, 0);
   }
 

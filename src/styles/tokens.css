@@ -1,27 +1,32 @@
 :root {
   color-scheme: light;
 
-  --font-sans: "Aptos", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Aptos", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
   --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
 
-  --color-ink: oklch(22% 0.018 84);
-  --color-ink-soft: oklch(35% 0.014 84);
-  --color-muted: oklch(49% 0.012 84);
-  --color-faint: oklch(62% 0.01 84);
-  --color-canvas: oklch(96.5% 0.01 82);
-  --color-surface: oklch(92.8% 0.013 82);
-  --color-surface-raised: oklch(98.2% 0.008 82);
-  --color-border: oklch(80% 0.014 82);
-  --color-border-strong: oklch(62% 0.018 82);
-  --color-accent: oklch(48% 0.13 36);
-  --color-accent-soft: oklch(86% 0.045 42);
-  --color-accent-ink: oklch(31% 0.09 36);
-  --color-focus: oklch(56% 0.14 205);
-  --color-selection: oklch(82% 0.065 205);
-  --color-signal: oklch(58% 0.13 205);
-  --color-signal-soft: oklch(88% 0.05 205);
-  --color-noise: oklch(38% 0.025 82 / 5%);
+  --color-ink: oklch(18% 0.021 70);
+  --color-ink-soft: oklch(32% 0.019 70);
+  --color-muted: oklch(45% 0.017 72);
+  --color-faint: oklch(61% 0.018 76);
+  --color-canvas: oklch(96.5% 0.021 88);
+  --color-canvas-warm: oklch(92% 0.035 84);
+  --color-surface: oklch(91.5% 0.026 88);
+  --color-surface-raised: oklch(98.2% 0.014 86);
+  --color-surface-ink: oklch(19% 0.026 70);
+  --color-border: oklch(78% 0.026 84);
+  --color-border-strong: oklch(55% 0.035 76);
+  --color-accent: oklch(53% 0.15 34);
+  --color-accent-soft: oklch(86.5% 0.06 42);
+  --color-accent-ink: oklch(30% 0.11 34);
+  --color-focus: oklch(61% 0.14 190);
+  --color-selection: oklch(83% 0.085 112);
+  --color-signal: oklch(60% 0.14 190);
+  --color-signal-soft: oklch(87% 0.055 190);
+  --color-spark: oklch(78% 0.18 112);
+  --color-spark-soft: oklch(91% 0.075 112);
+  --color-heat: oklch(58% 0.16 18);
+  --color-noise: oklch(33% 0.03 72 / 5%);
 
   --space-2xs: 0.25rem;
   --space-xs: 0.5rem;
@@ -34,12 +39,12 @@
   --space-4xl: 6rem;
   --space-5xl: 8rem;
 
-  --step--1: 0.9rem;
+  --step--1: 0.88rem;
   --step-0: 1.05rem;
-  --step-1: 1.35rem;
+  --step-1: 1.32rem;
   --step-2: 1.95rem;
-  --step-3: 2.7rem;
-  --step-4: 4.25rem;
+  --step-3: 3rem;
+  --step-4: 5.4rem;
 
   --leading-tight: 1.08;
   --leading-heading: 1.16;
@@ -51,12 +56,12 @@
 
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
+  --radius-lg: 0.5rem;
   --border-width: 1px;
 
-  --shadow-raised: 0 1px 2px oklch(22% 0.018 84 / 8%);
-  --shadow-panel: 0 18px 60px oklch(24% 0.025 84 / 14%);
-  --shadow-command: 0 18px 48px oklch(14% 0.02 84 / 32%);
+  --shadow-raised: 0 1px 2px oklch(18% 0.021 70 / 9%);
+  --shadow-panel: 0 20px 70px oklch(21% 0.035 70 / 18%);
+  --shadow-command: 0 24px 72px oklch(12% 0.024 70 / 36%);
 
   --duration-fast: 160ms;
   --duration-base: 220ms;
@@ -66,4 +71,35 @@
 
   --z-ambient: 0;
   --z-header: 20;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-ink: oklch(91% 0.018 78);
+  --color-ink-soft: oklch(80% 0.02 78);
+  --color-muted: oklch(69% 0.023 82);
+  --color-faint: oklch(56% 0.026 82);
+  --color-canvas: oklch(16.5% 0.023 66);
+  --color-canvas-warm: oklch(20% 0.028 70);
+  --color-surface: oklch(22.5% 0.03 70);
+  --color-surface-raised: oklch(27% 0.032 72);
+  --color-surface-ink: oklch(13.5% 0.025 68);
+  --color-border: oklch(35% 0.034 76);
+  --color-border-strong: oklch(51% 0.045 78);
+  --color-accent: oklch(64% 0.16 34);
+  --color-accent-soft: oklch(29% 0.072 36);
+  --color-accent-ink: oklch(82% 0.11 42);
+  --color-focus: oklch(75% 0.13 190);
+  --color-selection: oklch(38% 0.08 112);
+  --color-signal: oklch(73% 0.13 190);
+  --color-signal-soft: oklch(31% 0.065 190);
+  --color-spark: oklch(83% 0.16 112);
+  --color-spark-soft: oklch(30% 0.072 112);
+  --color-heat: oklch(69% 0.16 18);
+  --color-noise: oklch(78% 0.02 82 / 5%);
+
+  --shadow-raised: 0 1px 2px oklch(8% 0.02 66 / 22%);
+  --shadow-panel: 0 22px 76px oklch(8% 0.024 66 / 46%);
+  --shadow-command: 0 26px 78px oklch(7% 0.026 66 / 58%);
 }

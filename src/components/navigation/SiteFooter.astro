@@ -2,43 +2,64 @@
 const year = new Date().getFullYear();
 
 const footerLinks = [
-  { href: '/rss.xml', label: 'RSS' },
-  { href: '/search.json', label: 'Search data' },
-  { href: '/about/', label: 'About' },
-  { href: 'https://github.com/XIAObackZI', label: 'GitHub' }
+  { href: '/rss.xml', label: 'RSS', labelZh: 'RSS' },
+  { href: '/search.json', label: 'Search data', labelZh: '搜索数据' },
+  { href: '/about/', label: 'About', labelZh: '关于' },
+  { href: 'https://github.com/XIAObackZI', label: 'GitHub', labelZh: 'GitHub' }
 ];
 ---
 
 <footer class="site-footer">
+  <div class="site-footer__signal" aria-hidden="true"></div>
   <div>
     <p class="footer-title">Le C / XIAObackZI</p>
     <p class="footer-copy">
-      A static-first portfolio and knowledge base.
-      <span lang="zh-Hans">作品、工具、文档和构建痕迹集中在这里。</span>
+      <span data-lang="en">A static-first portfolio and knowledge base.</span>
+      <span data-lang="zh" lang="zh-Hans">作品、工具、文档和构建痕迹集中在这里。</span>
     </p>
   </div>
 
   <nav class="footer-nav" aria-label="Footer navigation">
-    {footerLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+    {
+      footerLinks.map((link) => (
+        <a href={link.href}>
+          <span data-lang="en">{link.label}</span>
+          <span data-lang="zh" lang="zh-Hans">{link.labelZh}</span>
+        </a>
+      ))
+    }
   </nav>
 
-  <p class="footer-meta">© {year} Le C. Built with Astro, governed by the local agent harness.</p>
+  <p class="footer-meta">
+    <span data-lang="en">© {year} Le C. Built with Astro, governed by the local agent harness.</span>
+    <span data-lang="zh" lang="zh-Hans">© {year} Le C。使用 Astro 构建，由本地 agent harness 约束维护。</span>
+  </p>
 </footer>
 
 <style>
   .site-footer {
-    border-top: var(--border-width) solid var(--color-border);
+    background: var(--color-ink);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    color: var(--color-canvas);
     display: grid;
     gap: var(--space-lg);
     grid-template-columns: minmax(0, 1fr) auto;
     margin-inline: auto;
     max-width: var(--container);
     padding: var(--space-2xl) var(--space-lg);
+    position: relative;
     width: 100%;
   }
 
+  .site-footer__signal {
+    background: linear-gradient(90deg, var(--color-accent), var(--color-spark), var(--color-signal));
+    height: 0.42rem;
+    inset: 0 0 auto;
+    position: absolute;
+  }
+
   .footer-title {
-    color: var(--color-ink);
+    color: var(--color-canvas);
     font-family: var(--font-serif);
     font-size: var(--step-2);
     line-height: var(--leading-tight);
@@ -47,7 +68,7 @@ const footerLinks = [
 
   .footer-copy,
   .footer-meta {
-    color: var(--color-muted);
+    color: color-mix(in oklch, var(--color-canvas), transparent 26%);
     font-size: var(--step--1);
     line-height: 1.6;
     margin: var(--space-xs) 0 0;
@@ -63,12 +84,16 @@ const footerLinks = [
   }
 
   .footer-nav a {
-    color: var(--color-ink-soft);
+    color: color-mix(in oklch, var(--color-canvas), transparent 18%);
     font-size: var(--step--1);
     font-weight: 700;
     min-height: 2.75rem;
     padding-block: var(--space-sm);
-    text-decoration-color: var(--color-border-strong);
+    text-decoration-color: var(--color-signal);
+  }
+
+  .footer-nav a:hover {
+    color: var(--color-spark-soft);
   }
 
   .footer-meta {

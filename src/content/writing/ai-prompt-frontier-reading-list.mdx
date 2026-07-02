@@ -1,0 +1,129 @@
+---
+title: AI prompt and frontier engineering reading list
+description: A curated reading list for prompt engineering, context engineering, agent evaluation, and frontier AI systems, with original authors and publishers clearly attributed.
+publishedAt: 2026-06-23
+draft: false
+tags:
+  - ai
+  - prompt-engineering
+  - context-engineering
+  - agent-evaluation
+series: AI Reading Notes
+references:
+  - https://developers.openai.com/api/docs/guides/prompt-engineering
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+  - https://github.com/anthropics/prompt-eng-interactive-tutorial
+  - https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+  - https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+  - https://sourcegraph.com/blog/context-engineering
+  - https://www.langchain.com/state-of-agent-engineering
+  - https://metr.org/time-horizons/
+  - https://cameronrwolfe.substack.com/p/agent-evals
+  - https://arxiv.org/html/2601.12560v1
+---
+
+## Attribution and reuse note
+
+This page is a curated reading index, not a republication of the original articles. All article titles, ideas, and external materials belong to their original authors and publishers. Each item below links back to the original source and names the author or publishing organization.
+
+这是一份阅读索引，不是全文转载。原文标题、观点和材料归原作者及发布机构所有。这里保留作者声明、原文链接和我自己的阅读备注，方便后续学习与引用。
+
+## Recommended first pass
+
+If you only have time for a first pass, read these in order:
+
+1. OpenAI Prompt Engineering Guide
+2. Claude Prompt Engineering Overview
+3. Effective Context Engineering for AI Agents
+4. Sourcegraph Context Engineering Practical Guide
+5. Agent Evaluation: A Detailed Guide
+6. METR Task-Completion Time Horizons
+
+This route moves from prompt writing to production agent architecture: instructions, context, retrieval, tools, memory, evaluation, and long-horizon capability measurement.
+
+## Prompt engineering foundations
+
+### OpenAI Prompt Engineering Guide
+
+- Original author / publisher: OpenAI
+- Original source: [Prompt engineering | OpenAI API](https://developers.openai.com/api/docs/guides/prompt-engineering)
+- Why it matters: This is the official OpenAI guide for turning prompts into production behavior. The strongest part is its engineering stance: pin model snapshots, keep prompts in code, add representative fixtures, and evaluate behavior before changing production prompts.
+- What to extract: Prompt builders should live near the feature they support. Treat prompt changes like code changes: review, test, stage, and monitor.
+
+### Claude Prompt Engineering Overview
+
+- Original author / publisher: Anthropic
+- Original source: [Prompt engineering overview | Claude API Docs](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
+- Why it matters: Anthropic frames prompt work around success criteria and empirical evaluation before technique-hopping. It is a good antidote to prompt superstition.
+- What to extract: Define what "good" means first, then improve clarity, examples, structure, role framing, and prompt chains against that target.
+
+### Anthropic Interactive Prompt Engineering Tutorial
+
+- Original author / publisher: Anthropic
+- Original source: [anthropics/prompt-eng-interactive-tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial)
+- Why it matters: This is a practical course rather than a static article. It moves through basic prompt structure, clarity, roles, examples, hallucination reduction, tool use, and retrieval.
+- What to extract: Use it as a workshop. Rewrite real prompts from your own tools while moving chapter by chapter.
+
+### Microsoft Prompt Engineering Techniques
+
+- Original author / publisher: Microsoft Learn / Microsoft Foundry
+- Original source: [Prompt engineering techniques | Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)
+- Why it matters: The page is useful for concrete mechanics: instruction order, examples, primary content, cues, and efficient use of token space.
+- What to extract: Give the model a safe fallback such as "not found" when the source does not contain the answer. Also watch prompt order and token waste.
+
+## Context engineering and production agents
+
+### Effective Context Engineering for AI Agents
+
+- Original author / publisher: Anthropic
+- Original source: [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- Why it matters: This is the bridge from prompt engineering to agent engineering. The core idea is that agent quality depends on the whole context state: instructions, tools, memory, retrieved facts, files, and message history.
+- What to extract: Context is finite. The job is not to stuff everything into the model, but to select the smallest high-signal context that makes the next action reliable.
+
+### Sourcegraph Context Engineering Practical Guide
+
+- Original author / publisher: Matt Tanner, Sourcegraph
+- Original source: [Context Engineering: A Practical Guide for AI Agents (2026)](https://sourcegraph.com/blog/context-engineering)
+- Why it matters: This is a strong engineering companion to Anthropic's piece. It focuses on context pipelines, retrieval, memory, tool definitions, token budgets, and code intelligence for coding agents.
+- What to extract: In real codebases, better context often means better retrieval wiring, not prettier prompt wording. For coding agents, symbol-aware and history-aware retrieval can matter more than generic vector search.
+
+### State of Agent Engineering
+
+- Original author / publisher: LangChain
+- Original source: [State of Agent Engineering](https://www.langchain.com/state-of-agent-engineering)
+- Why it matters: This report is useful because it is about production reality: quality barriers, observability, eval adoption, model mix, and how teams are actually deploying agents.
+- What to extract: Reliability work is no longer optional. Observability, traces, and evals are becoming the operating layer for serious agent systems.
+
+## Evaluation and frontier capability
+
+### METR Task-Completion Time Horizons
+
+- Original author / publisher: METR
+- Original source: [Task-Completion Time Horizons of Frontier AI Models](https://metr.org/time-horizons/)
+- Why it matters: This is a frontier capability measurement page, not a prompt tip sheet. It estimates the task duration at which frontier agents can succeed with given reliability.
+- What to extract: Long-horizon capability should be measured against task completion, not only chat quality. This is useful when thinking about when agents become economically relevant.
+
+### Agent Evaluation: A Detailed Guide
+
+- Original author / publisher: Cameron R. Wolfe, Ph.D.
+- Original source: [Agent Evaluation: A Detailed Guide](https://cameronrwolfe.substack.com/p/agent-evals)
+- Why it matters: This is one of the clearest practical overviews of agent evaluation. It separates tasks, trials, traces, outcomes, graders, benchmarks, and realistic evaluation harnesses.
+- What to extract: Evaluate final outcomes, not just intermediate text. If an agent says a reservation is booked but the external state did not change, the task failed.
+
+### Agentic Artificial Intelligence: Architectures, Taxonomies, and Evaluation of Large Language Model Agents
+
+- Original authors: Arunkumar V, Gangadharan G.R., and Rajkumar Buyya
+- Original source: [arXiv: Agentic Artificial Intelligence (AI)](https://arxiv.org/html/2601.12560v1)
+- Why it matters: This is a survey-style map of agentic AI architectures. It covers perception, memory, planning, action, tool use, collaboration, evaluation, and safety.
+- What to extract: Use it to build a mental taxonomy. It helps separate single-agent loops, hierarchical systems, multi-agent collaboration, tool standards, and risk categories such as prompt injection and action hallucination.
+
+## How I want to use this list
+
+This list is not meant to be passive bookmarking. I want each source to feed a different part of the blog system:
+
+- Prompt guides become prompt-writing rules and reusable templates.
+- Context-engineering articles become agent architecture notes.
+- Evaluation articles become checklists for future agent tools.
+- Frontier capability reports become trend references for judging when a tool is ready for real work.
+
+The useful pattern is simple: collect the source, name the author, extract one operational lesson, then turn that lesson into a checklist, template, or project constraint.
