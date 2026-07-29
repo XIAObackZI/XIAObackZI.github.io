@@ -1,7 +1,16 @@
+---
+import { createLocaleVisibilityCss } from '../../lib/locale.mjs';
+
+const localeVisibilityCss = createLocaleVisibilityCss();
+---
+
+<style is:inline set:html={localeVisibilityCss}></style>
+
 <script>
   import {
     LOCALE_STORAGE_KEY,
     applyLocale,
+    getLocaleIndex,
     normalizeLocale,
     resolveInitialLocale
   } from '../../lib/locale.mjs';
@@ -12,6 +21,8 @@
     localeWindow.__aaaLocaleInstalled = true;
 
     const root = document.documentElement;
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let animationTimer: number | undefined;
 
     function readStoredLocale() {
       try {
@@ -30,17 +41,44 @@
     }
 
     function syncControls(locale: string) {
+      const localeIndex = getLocaleIndex(locale);
+      root.style.setProperty('--active-locale-index', String(localeIndex));
+
       for (const control of document.querySelectorAll('[data-locale-option]')) {
         const option = normalizeLocale(control.getAttribute('data-locale-option'));
         control.setAttribute('aria-pressed', option === locale ? 'true' : 'false');
+        control.closest<HTMLElement>('.language-switch')?.style.setProperty('--active-locale-index', String(localeIndex));
       }
     }
 
-    function setLocale(locale: string | null, { persist = false }: { persist?: boolean } = {}) {
+    function runLocaleAnimation(updateLocale: () => void) {
+      if (reducedMotionQuery.matches) {
+        updateLocale();
+        return;
+      }
+
+      root.classList.add('locale-is-switching');
+      updateLocale();
+
+      window.clearTimeout(animationTimer);
+      animationTimer = window.setTimeout(() => {
+        root.classList.remove('locale-is-switching');
+      }, 280);
+    }
+
+    function setLocale(locale: string | null, { persist = false, animate = false }: { persist?: boolean; animate?: boolean } = {}) {
       const safeLocale = normalizeLocale(locale) ?? resolveInitialLocale();
-      applyLocale(root, safeLocale);
-      syncControls(safeLocale);
-      if (persist) writeStoredLocale(safeLocale);
+      const updateLocale = () => {
+        applyLocale(root, safeLocale);
+        syncControls(safeLocale);
+        if (persist) writeStoredLocale(safeLocale);
+      };
+
+      if (animate) {
+        runLocaleAnimation(updateLocale);
+      } else {
+        updateLocale();
+      }
     }
 
     function resolveFromEnvironment() {
@@ -61,7 +99,7 @@
       const locale = normalizeLocale(control.getAttribute('data-locale-option'));
       if (!locale) return;
 
-      setLocale(locale, { persist: true });
+      setLocale(locale, { persist: true, animate: true });
     });
 
     document.addEventListener('astro:page-load', () => {

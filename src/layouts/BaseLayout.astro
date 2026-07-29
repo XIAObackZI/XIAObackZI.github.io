@@ -5,6 +5,7 @@ import LocaleController from '../components/effects/LocaleController.astro';
 import ThemeController from '../components/effects/ThemeController.astro';
 import SiteFooter from '../components/navigation/SiteFooter.astro';
 import SiteHeader from '../components/navigation/SiteHeader.astro';
+import { DEFAULT_LOCALE, getLocaleConfig, getLocaleIndex } from '../lib/locale.mjs';
 import '../styles/global.css';
 
 type Props = {
@@ -18,15 +19,24 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+const defaultLocale = getLocaleConfig(DEFAULT_LOCALE);
 ---
 
 <!doctype html>
-<html lang="zh-Hans" data-locale="zh" data-theme="light">
+<html
+  lang={defaultLocale?.htmlLang ?? 'zh-Hans'}
+  data-locale={defaultLocale?.code ?? DEFAULT_LOCALE}
+  data-theme="light"
+  style={`--active-locale-index: ${getLocaleIndex(DEFAULT_LOCALE)}`}
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f4edde" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <script is:inline>
       (() => {
         try {

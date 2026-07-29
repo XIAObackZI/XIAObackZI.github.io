@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES, getLocaleIndex } from '../../lib/locale.mjs';
 
 const navItems = [
   { href: '/', label: 'Home', labelZh: '首页' },
@@ -12,6 +13,7 @@ const navItems = [
 ];
 
 const currentPath = Astro.url.pathname;
+const languageSwitchStyle = `--locale-count: ${SUPPORTED_LOCALES.length}; --active-locale-index: ${getLocaleIndex(DEFAULT_LOCALE)};`;
 
 function isCurrent(href: string) {
   if (href === '/') return currentPath === '/';
@@ -47,9 +49,20 @@ function isCurrent(href: string) {
       }
     </nav>
 
-    <div class="language-switch" role="group" aria-label="Language / 语言">
-      <button type="button" data-locale-option="zh" aria-pressed="true">中文</button>
-      <button type="button" data-locale-option="en" aria-pressed="false">EN</button>
+    <div class="language-switch" role="group" aria-label="Language / 语言" style={languageSwitchStyle}>
+      {
+        SUPPORTED_LOCALES.map((locale) => (
+          <button
+            type="button"
+            data-locale-option={locale.code}
+            aria-label={locale.ariaLabel}
+            aria-pressed={locale.code === DEFAULT_LOCALE ? 'true' : 'false'}
+            lang={locale.htmlLang}
+          >
+            {locale.switchLabel}
+          </button>
+        ))
+      }
     </div>
     <ThemeToggle />
   </div>
@@ -164,10 +177,28 @@ function isCurrent(href: string) {
   .language-switch {
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-sm);
+    background: color-mix(in oklch, var(--color-surface-raised), transparent 22%);
     display: inline-grid;
-    grid-template-columns: repeat(2, minmax(2.75rem, 1fr));
+    grid-template-columns: repeat(var(--locale-count), minmax(2.75rem, 1fr));
+    isolation: isolate;
     min-height: 2.75rem;
     overflow: hidden;
+    position: relative;
+  }
+
+  .language-switch::before {
+    background: var(--color-ink);
+    border-radius: calc(var(--radius-sm) - 0.06rem);
+    content: "";
+    inset: 0.18rem auto 0.18rem 0.18rem;
+    pointer-events: none;
+    position: absolute;
+    transform: translate3d(calc(var(--active-locale-index) * 100%), 0, 0);
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      transform var(--duration-slow) var(--ease-expo);
+    width: calc((100% - 0.36rem) / var(--locale-count));
+    z-index: 0;
   }
 
   .language-switch button {
@@ -181,11 +212,16 @@ function isCurrent(href: string) {
     font-weight: 800;
     min-height: 2.75rem;
     padding: 0 var(--space-sm);
+    position: relative;
+    transition:
+      color var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+    z-index: 1;
   }
 
   .language-switch button[aria-pressed="true"] {
-    background: var(--color-ink);
     color: var(--color-canvas);
+    transform: translate3d(0, -1px, 0);
   }
 
   @supports not (backdrop-filter: blur(18px)) {
@@ -196,21 +232,75 @@ function isCurrent(href: string) {
 
   @media (max-width: 48rem) {
     .site-header {
-      align-items: flex-start;
-      flex-direction: column;
+      align-items: center;
+      flex-direction: row;
+      flex-wrap: wrap;
       gap: var(--space-xs);
-      padding: var(--space-sm) var(--space-md);
-      position: static;
+      padding: var(--space-xs) var(--space-md);
     }
 
-    .site-nav {
-      justify-content: flex-start;
-      width: 100%;
+    .brand {
+      flex: 1 1 auto;
+      min-height: 2.45rem;
+      min-width: 9rem;
     }
 
     .site-header__actions {
+      display: contents;
+    }
+
+    .site-nav {
+      flex: 1 0 100%;
+      flex-wrap: nowrap;
+      gap: var(--space-xs);
       justify-content: flex-start;
+      order: 3;
+      overflow-x: auto;
+      padding-bottom: 0.12rem;
+      scrollbar-width: none;
       width: 100%;
+    }
+
+    .site-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .site-nav a {
+      flex: 0 0 auto;
+      min-height: 2.35rem;
+      padding: 0.58rem 0.7rem;
+    }
+
+    .language-switch {
+      min-height: 2.45rem;
+      order: 2;
+    }
+
+    .language-switch button {
+      min-height: 2.45rem;
+      padding: 0 var(--space-xs);
+    }
+
+    .site-header :global(.theme-toggle) {
+      order: 2;
+    }
+  }
+
+  @media (max-width: 28rem) {
+    .brand-text {
+      max-width: 6rem;
+      white-space: normal;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .language-switch::before,
+    .language-switch button {
+      transition: none;
+    }
+
+    .language-switch button[aria-pressed="true"] {
+      transform: none;
     }
   }
 </style>

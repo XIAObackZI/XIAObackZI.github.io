@@ -3,6 +3,7 @@
 
   --font-sans: "Aptos", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
   --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-cinematic: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
 
   --color-ink: oklch(18% 0.021 70);

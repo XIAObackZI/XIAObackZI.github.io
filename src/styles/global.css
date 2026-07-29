@@ -93,15 +93,6 @@ html[data-theme="dark"] body::after {
   opacity: 0.34;
 }
 
-[data-lang] {
-  display: revert;
-}
-
-html[data-locale="zh"] [data-lang="en"],
-html[data-locale="en"] [data-lang="zh"] {
-  display: none !important;
-}
-
 ::selection {
   background: var(--color-selection);
   color: var(--color-ink);
